@@ -305,8 +305,10 @@ The character must always remain recognizable as Helmorax, regardless of changes
 ### Branding Assets
 | File | Description |
 |------|-------------|
-| `assets/branding/signature.svg` | Vertical institutional signature |
-| `assets/branding/signature_horizontal.svg` | Horizontal institutional signature |
+| `assets/branding/signature.svg` | Vertical institutional signature (with filters) |
+| `assets/branding/signature_simple.svg` | Vertical institutional signature (GitHub-compatible, no filters) |
+| `assets/branding/signature_horizontal.svg` | Horizontal institutional signature (with filters) |
+| `assets/branding/signature_horizontal_simple.svg` | Horizontal institutional signature (GitHub-compatible, no filters) |
 | `assets/branding/signature_compact.svg` | Compact institutional signature |
 | `assets/branding/symbol.svg` | Isolated brand symbol |
 

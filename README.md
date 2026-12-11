@@ -41,6 +41,14 @@ Helmorax is an original female AI agent with a distinct visual identity, persona
   <em>Official Telegram bot profile picture — primary visual reference</em>
 </p>
 
+## 🏷️ Institutional Signature
+
+<p align="center">
+  <img src="assets/branding/signature_simple.svg" width="600" alt="Helmorax Institutional Signature" />
+  <br />
+  <em>Official institutional signature — geometric obsidian crystal, circular frame, creator attribution</em>
+</p>
+
 ### Color Palette
 
 | Color | HEX | Preview | Usage |
@@ -83,10 +91,10 @@ Helmorax is an original female AI agent with a distinct visual identity, persona
 | **6 angles, 8 expressions, garment construction, detail close-ups, identity profile** | **4 views, portrait close-ups, Obsidian palette panel** |
 
 ### Branding Assets
-| Institutional Signature | Horizontal Signature | Compact Signature | Brand Symbol |
-|:----------------------:|:--------------------:|:-----------------:|:------------:|
-| <img src="assets/branding/signature.svg" width="250" /> | <img src="assets/branding/signature_horizontal.svg" width="250" /> | <img src="assets/branding/signature_compact.svg" width="250" /> | <img src="assets/branding/symbol.svg" width="150" /> |
-| **Vertical** | **Horizontal** | **Compact** | **Isolated Symbol** |
+| Institutional Signature (Vertical) | Horizontal Signature | Compact Signature | Brand Symbol |
+|:---------------------------------:|:--------------------:|:-----------------:|:------------:|
+| <img src="assets/branding/signature_simple.svg" width="250" /> | <img src="assets/branding/signature_horizontal_simple.svg" width="250" /> | <img src="assets/branding/signature_compact.svg" width="250" /> | <img src="assets/branding/symbol.svg" width="150" /> |
+| **Vertical (no filters)** | **Horizontal (no filters)** | **Compact** | **Isolated Symbol** |
 
 ---
 
@@ -246,10 +254,12 @@ helmorax/
 │   │   ├── portraits/              # Facial close-ups
 │   │   └── additional/             # Reference sheets (360°, turnaround)
 │   └── branding/
-│       ├── signature.svg           # Vertical institutional signature
-│       ├── signature_horizontal.svg # Horizontal signature
-│       ├── signature_compact.svg   # Compact signature
-│       └── symbol.svg              # Isolated brand symbol
+│       ├── signature.svg                    # Vertical institutional signature (with filters)
+│       ├── signature_simple.svg            # Vertical institutional signature (GitHub-compatible)
+│       ├── signature_horizontal.svg         # Horizontal signature (with filters)
+│       ├── signature_horizontal_simple.svg  # Horizontal signature (GitHub-compatible)
+│       ├── signature_compact.svg           # Compact signature
+│       └── symbol.svg                      # Isolated brand symbol
 │
 ├── AUTHORS.md                      # Creator & contributor registry
 ├── CHANGELOG.md                    # Version history
