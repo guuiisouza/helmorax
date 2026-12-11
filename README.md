@@ -24,11 +24,7 @@ Helmorax is an original female AI agent with a distinct visual identity, persona
 
 ## 🏷️ Institutional Signature
 
-<p align="center">
-  <img src="assets/branding/signature_simple.svg" width="600" alt="Helmorax Institutional Signature" />
-  <br />
-  <em>Official institutional signature — geometric obsidian crystal, circular frame, creator attribution</em>
-</p>
+The institutional signature (vertical and horizontal variants) uses SVG gradients and patterns that GitHub's markdown renderer cannot display correctly in tables. The source files are preserved in the repository but not rendered inline.
 
 ---
 
@@ -83,10 +79,12 @@ Helmorax is an original female AI agent with a distinct visual identity, persona
 | **6 angles, 8 expressions, garment construction, detail close-ups, identity profile** | **4 views, portrait close-ups, Obsidian palette panel** |
 
 ### Branding Assets
-| Institutional Signature (Vertical) | Horizontal Signature | Compact Signature | Brand Symbol |
-|:---------------------------------:|:--------------------:|:-----------------:|:------------:|
-| <img src="assets/branding/signature_simple.svg" width="250" /> | <img src="assets/branding/signature_horizontal_simple.svg" width="250" /> | <img src="assets/branding/signature_compact.svg" width="250" /> | <img src="assets/branding/symbol.svg" width="150" /> |
-| **Vertical (no filters)** | **Horizontal (no filters)** | **Compact** | **Isolated Symbol** |
+| Compact Signature | Brand Symbol |
+|:-----------------:|:------------:|
+| <img src="assets/branding/signature_compact.svg" width="250" /> | <img src="assets/branding/symbol.svg" width="150" /> |
+| **Compact** | **Isolated Symbol** |
+
+*The vertical and horizontal institutional signatures use SVG gradients/patterns that GitHub's markdown renderer cannot display correctly in tables. Source SVGs are preserved in `assets/branding/` but not rendered inline.*
 
 ---
 
@@ -247,11 +245,11 @@ helmorax/
 │   │   └── additional/             # Reference sheets (360°, turnaround)
 │   └── branding/
 │       ├── signature.svg                    # Vertical institutional signature (with filters)
-│       ├── signature_simple.svg            # Vertical institutional signature (GitHub-compatible)
 │       ├── signature_horizontal.svg         # Horizontal signature (with filters)
-│       ├── signature_horizontal_simple.svg  # Horizontal signature (GitHub-compatible)
 │       ├── signature_compact.svg           # Compact signature
 │       └── symbol.svg                      # Isolated brand symbol
+
+*The GitHub-compatible versions (signature_simple.svg, signature_horizontal_simple.svg) were removed due to GitHub markdown rendering issues with SVG gradients/patterns in tables.*
 │
 ├── AUTHORS.md                      # Creator & contributor registry
 ├── CHANGELOG.md                    # Version history

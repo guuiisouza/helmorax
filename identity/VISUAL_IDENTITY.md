@@ -306,11 +306,11 @@ The character must always remain recognizable as Helmorax, regardless of changes
 | File | Description |
 |------|-------------|
 | `assets/branding/signature.svg` | Vertical institutional signature (with filters) |
-| `assets/branding/signature_simple.svg` | Vertical institutional signature (GitHub-compatible, no filters) |
 | `assets/branding/signature_horizontal.svg` | Horizontal institutional signature (with filters) |
-| `assets/branding/signature_horizontal_simple.svg` | Horizontal institutional signature (GitHub-compatible, no filters) |
 | `assets/branding/signature_compact.svg` | Compact institutional signature |
 | `assets/branding/symbol.svg` | Isolated brand symbol |
+
+*The GitHub-compatible versions (`signature_simple.svg`, `signature_horizontal_simple.svg`) were removed due to GitHub markdown rendering issues with SVG gradients/patterns in tables. Source files with filters are preserved.*
 
 ---
 
