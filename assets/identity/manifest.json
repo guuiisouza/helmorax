@@ -1,11 +1,12 @@
 {
   "project": "Helmorax",
   "identity": "Obsidian Unfiltered",
-  "creator": "Guilherme",
-  "creative_direction": "Guilherme",
+  "creator": "Guilherme Lemos de Souza",
+  "creative_direction": "Guilherme Lemos de Souza",
   "production_method": "AI-assisted image generation",
   "established": "2026",
-  "version": "1.1",
+  "version": "1.2",
+  "personality_version": "1.2",
   "assets": [
     {
       "filename": "telegram_avatar.png",
@@ -20,7 +21,7 @@
       "format": "PNG",
       "size_bytes": 140339,
       "sha256": "5115f09628a29ab9f775879132df843c09256e0dc72da490577a56ea50bc9228",
-      "creator_attribution": "Guilherme",
+      "creator_attribution": "Guilherme Lemos de Souza",
       "date_registered": "2026-12-11"
     },
     {
@@ -36,7 +37,7 @@
       "format": "PNG",
       "size_bytes": 59794,
       "sha256": "d72c58cbff82faa4cfa7b6c08ed77b64f8f4b855b5fc19bf450b37213618758f",
-      "creator_attribution": "Guilherme",
+      "creator_attribution": "Guilherme Lemos de Souza",
       "date_registered": "2026-12-11"
     },
     {
@@ -52,7 +53,7 @@
       "format": "PNG",
       "size_bytes": 58097,
       "sha256": "a2f587814d72e8089b8757408fb1d0d74f0f4da47a9687988308f102487df2e3",
-      "creator_attribution": "Guilherme",
+      "creator_attribution": "Guilherme Lemos de Souza",
       "date_registered": "2026-12-11"
     },
     {
@@ -68,7 +69,7 @@
       "format": "PNG",
       "size_bytes": 47525,
       "sha256": "8b716111e2093c3c4610b13a0a4b6d79540e6a9e54d2177bc93a93c749350a45",
-      "creator_attribution": "Guilherme",
+      "creator_attribution": "Guilherme Lemos de Souza",
       "date_registered": "2026-12-11"
     },
     {
@@ -84,7 +85,7 @@
       "format": "PNG",
       "size_bytes": 48905,
       "sha256": "2ca37cbd1465d68869d1dec9cf6429c6437aba89a016f4b2d5aae871d28007ba",
-      "creator_attribution": "Guilherme",
+      "creator_attribution": "Guilherme Lemos de Souza",
       "date_registered": "2026-12-11"
     },
     {
@@ -100,7 +101,7 @@
       "format": "PNG",
       "size_bytes": 63982,
       "sha256": "8161cb4c161cef47185b114c308cc0aff662658108b4a1a4504253088178158e",
-      "creator_attribution": "Guilherme",
+      "creator_attribution": "Guilherme Lemos de Souza",
       "date_registered": "2026-12-11"
     },
     {
@@ -116,7 +117,7 @@
       "format": "PNG",
       "size_bytes": 56154,
       "sha256": "d4d609ac66d6b329cf1ced2c4a10254e8dff82a7265ff2beb4ef579f9f4cc072",
-      "creator_attribution": "Guilherme",
+      "creator_attribution": "Guilherme Lemos de Souza",
       "date_registered": "2026-12-11"
     },
     {
@@ -132,7 +133,7 @@
       "format": "PNG",
       "size_bytes": 140339,
       "sha256": "5115f09628a29ab9f775879132df843c09256e0dc72da490577a56ea50bc9228",
-      "creator_attribution": "Guilherme",
+      "creator_attribution": "Guilherme Lemos de Souza",
       "date_registered": "2026-12-11"
     },
     {
@@ -148,7 +149,7 @@
       "format": "PNG",
       "size_bytes": 174069,
       "sha256": "0403b6c4bba3eb92ef9a46d550fbb4e4e4a5c118906b0674962b6b26ef57b10d",
-      "creator_attribution": "Guilherme",
+      "creator_attribution": "Guilherme Lemos de Souza",
       "date_registered": "2026-12-11"
     },
     {
@@ -164,7 +165,71 @@
       "format": "PNG",
       "size_bytes": 128486,
       "sha256": "a8213442c394b768a36335584fba15b057eef1e20d54f5df70c8f7a82d3ac252",
-      "creator_attribution": "Guilherme",
+      "creator_attribution": "Guilherme Lemos de Souza",
+      "date_registered": "2026-12-11"
+    },
+    {
+      "filename": "signature.svg",
+      "path": "assets/branding/signature.svg",
+      "type": "institutional_signature",
+      "category": "branding",
+      "perspective": "vertical",
+      "subject": "signature",
+      "status": "official",
+      "description": "Official institutional signature with geometric obsidian crystal symbol, circular frame, HELMORAX name, OBSIDIAN UNFILTERED subtitle, and creator attribution 'Guilherme Lemos de Souza'. Deep black background with violet accents.",
+      "resolution": "800x400",
+      "format": "SVG",
+      "size_bytes": 5200,
+      "sha256": "pending",
+      "creator_attribution": "Guilherme Lemos de Souza",
+      "date_registered": "2026-12-11"
+    },
+    {
+      "filename": "signature_horizontal.svg",
+      "path": "assets/branding/signature_horizontal.svg",
+      "type": "institutional_signature",
+      "category": "branding",
+      "perspective": "horizontal",
+      "subject": "signature",
+      "status": "official",
+      "description": "Horizontal variant of the institutional signature for wide layouts. Contains crystal symbol, HELMORAX name, OBSIDIAN UNFILTERED subtitle, and creator attribution in horizontal arrangement.",
+      "resolution": "1000x180",
+      "format": "SVG",
+      "size_bytes": 4196,
+      "sha256": "pending",
+      "creator_attribution": "Guilherme Lemos de Souza",
+      "date_registered": "2026-12-11"
+    },
+    {
+      "filename": "signature_compact.svg",
+      "path": "assets/branding/signature_compact.svg",
+      "type": "institutional_signature",
+      "category": "branding",
+      "perspective": "compact",
+      "subject": "signature",
+      "status": "official",
+      "description": "Compact institutional signature for documents and small spaces. Contains HELMORAX name, OBSIDIAN UNFILTERED subtitle, and 'Created by Guilherme Lemos de Souza' attribution.",
+      "resolution": "400x80",
+      "format": "SVG",
+      "size_bytes": 1162,
+      "sha256": "pending",
+      "creator_attribution": "Guilherme Lemos de Souza",
+      "date_registered": "2026-12-11"
+    },
+    {
+      "filename": "symbol.svg",
+      "path": "assets/branding/symbol.svg",
+      "type": "brand_symbol",
+      "category": "branding",
+      "perspective": "isolated",
+      "subject": "symbol",
+      "status": "official",
+      "description": "Isolated geometric obsidian crystal symbol with faceted facets, violet glow, and circular frame. Used as standalone brand mark.",
+      "resolution": "200x200",
+      "format": "SVG",
+      "size_bytes": 2267,
+      "sha256": "pending",
+      "creator_attribution": "Guilherme Lemos de Souza",
       "date_registered": "2026-12-11"
     }
   ]

@@ -1,6 +1,6 @@
 # Helmorax — Visual Identity Configuration (Obsidian v1.0)
 # Runtime-parseable specification for visual identity integration
-# Version: 1.0 | Status: Official | Creator: Guilherme
+# Version: 1.0 | Status: Official | Creator: Guilherme Lemos de Souza
 
 identity:
   name: "Helmorax"
@@ -82,6 +82,21 @@ color_palette:
       - "Typography"
       - "Small glowing reflections"
     meaning: "Clarity, precision, legibility"
+  # v1.2 minimalist background colors
+  graphite_grey:
+    hex: "#202024"
+    usage:
+      - "Minimalist backgrounds"
+      - "Solid dark surfaces"
+      - "Character-focused compositions"
+    meaning: "Minimalism, focus, modern darkness"
+  dark_violet:
+    hex: "#160b20"
+    usage:
+      - "Atmospheric backgrounds"
+      - "Subtle violet-tinted dark surfaces"
+      - "Mysterious ambience"
+    meaning: "Mystery, depth, violet essence"
 
 composition:
   avatar:
@@ -101,6 +116,14 @@ composition:
       - "watermarks"
       - "typographic_elements"
       - "fictional_organization_symbols"
+  # v1.2 minimalist composition guidelines
+  minimalist:
+    background: "solid_dark"  # graphite_grey, deep_black, dark_violet, or obsidian
+    focus: "character_central"
+    lighting: "subtle_violet_rim"
+    shadows: "deep"
+    atmosphere: "mysterious_elegant"
+    avoid: "complex_scenes_landscapes_portals_moons_flowers"
 
 environment:
   original_avatar_background:
@@ -116,7 +139,7 @@ environment:
       - "traditional_japanese_torii_gate_lower_right"
       - "soft_violet_mist"
     atmosphere: "contemplative_silent_mysterious_sophisticated"
-    note: "Future representations may use different environments (technological, digital, futuristic, minimalist) while preserving physical/chromatic identity"
+    note: "Future representations may use different environments (technological, digital, futuristic, minimalist) while preserving physical/chromatic identity. v1.2 prefers minimalist solid dark backgrounds."
 
 assets:
   official_avatar: "assets/identity/official/telegram_avatar.png"
@@ -132,6 +155,11 @@ assets:
   additional_reference_sheets:
     reference_sheet_360: "assets/identity/additional/reference_sheet_360.png"
     turnaround_sheet: "assets/identity/additional/turnaround_sheet.png"
+  branding:
+    signature: "assets/branding/signature.svg"
+    signature_horizontal: "assets/branding/signature_horizontal.svg"
+    signature_compact: "assets/branding/signature_compact.svg"
+    symbol: "assets/branding/symbol.svg"
 
 manifest_path: "assets/identity/manifest.json"
 credits_path: "assets/identity/CREDITS.md"
@@ -172,6 +200,39 @@ generation_prompt: |
 
   The character must always remain recognizable as Helmorax, regardless of changes in pose, expression, clothing, environment or artistic composition.
 
+# v1.2 minimalist generation prompt variant
+minimalist_generation_prompt: |
+  Create a highly detailed square 1:1 anime-style portrait of Helmorax, an original adult female AI agent, with an elegant, subtly gothic aesthetic inspired by Japanese dark fantasy anime.
+
+  She has delicate angular facial features, fair skin, subtle freckles, intense violet almond-shaped eyes, long black eyelashes, dark eyebrows, and slightly parted natural pink lips.
+
+  Her expression is calm, confident, intelligent, mysterious and emotionally composed.
+
+  Her long obsidian-black hair is styled in a voluminous messy high bun, with loose wavy strands framing her face and cascading over her shoulders, illuminated by subtle purple rim lighting.
+
+  She wears a matte black hooded jacket with the hood resting behind her shoulders, a fitted black top with a moderately pronounced V-neckline, a black choker with a silver metallic ring, a delicate necklace with a faceted purple crystal pendant, a matching geometric crystal earring and several discreet silver ear piercings.
+
+  Three-quarter portrait, head slightly raised, looking toward the right.
+
+  Background: Solid minimalist dark — graphite grey (#202024), deep black (#0b0710), dark violet (#160b20), or obsidian (#1a1024). No complex scenes, landscapes, moons, portals, or flowers. Character as central focus.
+
+  Official Obsidian brand palette:
+  Deep black: #0b0710
+  Obsidian: #1a1024
+  Primary purple: #b44cff
+  Light purple: #e6c8ff
+  Lavender white: #f3eaff
+  Graphite grey: #202024
+  Dark violet: #160b20
+
+  Cinematic lighting, deep shadows, refined anime linework, detailed hair, elegant gothic atmosphere, sophisticated visual identity, high contrast, polished digital illustration.
+
+  No text, no watermark, no Akatsuki symbols, no existing anime character, no excessive gothic ornaments.
+
+  Designed as a recognizable Telegram avatar and long-term AI agent mascot.
+
+  Maintain strict character consistency with the original Helmorax reference image.
+
 consistency_rules:
   priority_preservation:
     1: "Facial structure"
@@ -192,7 +253,7 @@ consistency_rules:
     expressions: ["smiling", "thoughtful", "focused", "working", "analyzing", "curious", "satisfied", "concerned"]
     poses: "contextual"
     clothing: "contextual"
-    environments: ["technological", "digital", "futuristic", "everyday", "night_landscapes"]
+    environments: ["technological", "digital", "futuristic", "everyday", "night_landscapes", "minimalist_solid_dark"]
     perspectives: "various"
   constraint: "Same character, not new identity"
 
@@ -218,7 +279,7 @@ restrictions:
     - "Recognition-compromising elements"
 
 creator_attribution:
-  name: "Guilherme"
+  name: "Guilherme Lemos de Souza"
   roles:
     - "Original Creator"
     - "Project Founder"
@@ -226,9 +287,10 @@ creator_attribution:
     - "Creative Director"
     - "Visual Identity Designer"
     - "Personality Designer"
-  signature: "Helmorax — Created by Guilherme."
+  signature: "Helmorax — Created by Guilherme Lemos de Souza."
   established: 2026
   development_method: "AI-assisted"
 
 status: "Official"
 version: "1.0"
+personality_version: "1.2"

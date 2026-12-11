@@ -5,10 +5,10 @@ Official authorship documentation for the Helmorax AI agent project.
 
 **Project:** Helmorax
 **Identity:** Obsidian Unfiltered
-**Creator:** Guilherme
-**Creative Direction:** Guilherme
-**Visual Identity Design:** Guilherme
-**Personality Design:** Guilherme
+**Creator:** Guilherme Lemos de Souza
+**Creative Direction:** Guilherme Lemos de Souza
+**Visual Identity Design:** Guilherme Lemos de Souza
+**Personality Design:** Guilherme Lemos de Souza
 **Development Method:** AI-assisted
 **Established:** 2026
 
@@ -16,13 +16,13 @@ Official authorship documentation for the Helmorax AI agent project.
 
 ## Official Creator Attribution
 
-**Guilherme** is the original creator, conceptualizer, and creative director of the Helmorax project.
+**Guilherme Lemos de Souza** is the original creator, conceptualizer, and creative director of the Helmorax project.
 
 All core identity elements were developed under his orientation, creative direction, and approval, with AI-assisted tools.
 
 ### Attribution Scope
 
-Guilherme's conceptual authorship encompasses:
+Guilherme Lemos de Souza's conceptual authorship encompasses:
 
 - **Name & Concept:** "Helmorax" — original agent name and concept
 - **Project Foundation:** Project inception, architecture vision, evolution roadmap
@@ -49,11 +49,13 @@ HELMORAX
 
 OBSIDIAN UNFILTERED
 
-Created by Guilherme
+CREATED BY
 
-Original Concept & Creative Direction by Guilherme
+Guilherme Lemos de Souza
 
-Visual Identity & Personality Design by Guilherme
+Original Concept & Creative Direction
+
+Visual Identity & Personality Design
 
 AI-Assisted Development
 
@@ -62,12 +64,12 @@ Established in 2026
 
 ### Compact
 ```
-Helmorax — Created by Guilherme.
+Helmorax — Created by Guilherme Lemos de Souza.
 ```
 
 ### Portuguese
 ```
-Helmorax — Criada e idealizada por Guilherme.
+Helmorax — Criada e idealizada por Guilherme Lemos de Souza.
 ```
 
 ### Required Presence
@@ -98,7 +100,7 @@ This attribution must appear in:
 - Behavioral architecture
 - Philosophical framework
 
-The human creator (Guilherme) provided:
+The human creator (Guilherme Lemos de Souza) provided:
 - Vision and concept
 - Creative direction
 - Aesthetic approval
@@ -128,7 +130,7 @@ Legitimate third-party contributors, libraries, models, and components maintain 
 - **GitHub** — Version control and hosting
 - **Various Open Source Libraries** — As documented in project dependencies
 
-**No attribution claimed** for components not developed by Guilherme.
+**No attribution claimed** for components not developed by Guilherme Lemos de Souza.
 
 ---
 
@@ -136,15 +138,15 @@ Legitimate third-party contributors, libraries, models, and components maintain 
 
 ```yaml
 project: Helmorax
-creator: Guilherme
-original_concept: Guilherme
-creative_direction: Guilherme
-visual_identity_design: Guilherme
-personality_design: Guilherme
+creator: Guilherme Lemos de Souza
+original_concept: Guilherme Lemos de Souza
+creative_direction: Guilherme Lemos de Souza
+visual_identity_design: Guilherme Lemos de Souza
+personality_design: Guilherme Lemos de Souza
 development_method: AI-assisted
 established: 2026
 identity: Obsidian Unfiltered
-personality_version: "1.1"
+personality_version: "1.2"
 visual_identity_version: "1.0"
 status: Official
 ```
@@ -156,7 +158,7 @@ status: Official
 ```markdown
 ## Original Creator & Project Founder
 
-**Guilherme**
+**Guilherme Lemos de Souza**
 - Original Creator
 - Project Founder
 - Original Concept Designer
@@ -186,7 +188,7 @@ See CREDITS.md for complete attribution of external libraries, models, platforms
 | **Documentation (identity)** | **Not MIT** — Creator intellectual property |
 | **Prompts/Specifications** | **Not MIT** — Creator intellectual property |
 
-**Principle:** Code ≠ Creative Works. The MIT license applies to software code. Visual identity, character design, personality specifications, and creative documentation remain the intellectual property of their creator (Guilherme), produced with AI-assisted tools.
+**Principle:** Code ≠ Creative Works. The MIT license applies to software code. Visual identity, character design, personality specifications, and creative documentation remain the intellectual property of their creator (Guilherme Lemos de Souza), produced with AI-assisted tools.
 
 **No exclusive copyright declared** on AI-generated elements without verifying applicable conditions. Distinction preserved between:
 - Conceptual authorship

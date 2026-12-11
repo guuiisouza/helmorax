@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Background transparent -->
+  <defs>
+    <linearGradient id="crystalGradientS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#b44cff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#e6c8ff;stop-opacity:0.9" />
+      <stop offset="100%" style="stop-color:#b44cff;stop-opacity:1" />
+    </linearGradient>
+
+    <filter id="violetGlowS" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Circular frame -->
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#b44cff" stroke-width="2" opacity="0.6" filter="url(#violetGlowS)"/>
+
+  <!-- Obsidian Crystal Symbol - centered -->
+  <g transform="translate(100, 100)" filter="url(#violetGlowS)">
+    <!-- Main crystal body - faceted geometric shape -->
+    <path d="M0,-70 L28,-32 L68,-12 L68,25 L28,58 L0,82 L-28,58 L-68,25 L-68,-12 L-28,-32 Z"
+          fill="url(#crystalGradientS)" stroke="#b44cff" stroke-width="2" opacity="0.95"/>
+
+    <!-- Inner facets - geometric lines -->
+    <path d="M0,-70 L0,82" stroke="#e6c8ff" stroke-width="1.5" opacity="0.8"/>
+    <path d="M-68,-12 L68,-12" stroke="#e6c8ff" stroke-width="0.8" opacity="0.6"/>
+    <path d="M-68,25 L68,25" stroke="#e6c8ff" stroke-width="0.8" opacity="0.6"/>
+    <path d="M-28,-32 L28,58" stroke="#e6c8ff" stroke-width="0.8" opacity="0.5"/>
+    <path d="M28,-32 L-28,58" stroke="#e6c8ff" stroke-width="0.8" opacity="0.5"/>
+
+    <!-- Center highlight -->
+    <ellipse cx="0" cy="6" rx="12" ry="6" fill="#f3eaff" opacity="0.7"/>
+
+    <!-- Violet accent points at vertices -->
+    <circle cx="0" cy="-70" r="4" fill="#e6c8ff" opacity="0.9"/>
+    <circle cx="68" cy="-12" r="3.5" fill="#e6c8ff" opacity="0.8"/>
+    <circle cx="68" cy="25" r="3.5" fill="#e6c8ff" opacity="0.8"/>
+    <circle cx="0" cy="82" r="4" fill="#e6c8ff" opacity="0.9"/>
+    <circle cx="-68" cy="25" r="3.5" fill="#e6c8ff" opacity="0.8"/>
+    <circle cx="-68" cy="-12" r="3.5" fill="#e6c8ff" opacity="0.8"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80" width="400" height="80">
+  <rect width="400" height="80" fill="#0b0710"/>
+  <defs>
+    <linearGradient id="crystalGradientC" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#b44cff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e6c8ff;stop-opacity:1" />
+    </linearGradient>
+    <filter id="textGlowC"><feGaussianBlur stdDeviation="1" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <text x="20" y="28" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="200" letter-spacing="4" fill="#f3eaff" filter="url(#textGlowC)">HELMORAX</text>
+  <text x="20" y="46" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8" font-weight="300" letter-spacing="3" fill="#b44cff" opacity="0.9">OBSIDIAN UNFILTERED</text>
+  <text x="20" y="64" font-family="'Georgia','Times New Roman',serif" font-size="13" font-weight="400" fill="#e6c8ff" filter="url(#textGlowC)">Created by Guilherme Lemos de Souza</text>
+</svg>

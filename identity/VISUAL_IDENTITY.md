@@ -3,10 +3,10 @@
 
 Official visual identity specification for Helmorax, the original female AI agent with Obsidian aesthetic.
 
-**Version:** 1.0 (Visual) / 1.1 (Personality: Obsidian Unfiltered)
+**Version:** 1.0 (Visual) / 1.2 (Personality: Obsidian Unfiltered)
 **Status:** Official
-**Creator:** Guilherme
-**Creative Direction:** Guilherme
+**Creator:** Guilherme Lemos de Souza
+**Creative Direction:** Guilherme Lemos de Souza
 **AI-Assisted Development**
 
 ---
@@ -48,8 +48,10 @@ Official visual identity specification for Helmorax, the original female AI agen
 | **Primary Purple** | `#b44cff` | **Main accent** — eye irises, violet lighting, moon, glowing contours, crystals, interactive elements, graphic highlights, activity indicators, visual identifiers |
 | **Light Purple** | `#e6c8ff` | Glowing reflections, delicate highlights, crystals, secondary lighting, complementary graphic elements, UI details |
 | **Lavender White** | `#f3eaff` | Text, important information, high-contrast elements, clear highlights, typography, small glowing reflections |
+| **Graphite Grey** | `#202024` | Minimalist backgrounds, solid dark surfaces, character-focused compositions (v1.2) |
+| **Dark Violet** | `#160b20` | Atmospheric backgrounds, subtle violet-tinted dark surfaces, mysterious ambience (v1.2) |
 
-**Guidelines:** Identity remains predominantly dark (black/obsidian base) with purple as primary accent. Natural lighting/shading variations permitted if coherent with official palette. HEX codes must be respected precisely in controllable interfaces. Do not replace violet identity with red/blue/green without explicit authorization.
+**Guidelines:** Identity remains predominantly dark (black/obsidian base) with purple as primary accent. Natural lighting/shading variations permitted if coherent with official palette. HEX codes must be respected precisely in controllable interfaces. Do not replace violet identity with red/blue/green without explicit authorization. **v1.2 introduces minimalist solid dark backgrounds (graphite grey, deep black, dark violet, obsidian) for character-focused compositions.**
 
 ---
 
@@ -139,7 +141,7 @@ Official visual identity specification for Helmorax, the original female AI agen
 - Atmosphere: contemplative, silent, mysterious, sophisticated
 - Violet moon = key complementary identity element
 
-*Note: Future representations may use different environments (technological, digital, futuristic, minimalist) while preserving physical/chromatic identity.*
+*Note: Future representations may use different environments (technological, digital, futuristic, minimalist) while preserving physical/chromatic identity. **v1.2 prefers minimalist solid dark backgrounds.***
 
 ---
 
@@ -191,7 +193,7 @@ Recognizable as sophisticated, intelligent female digital entity whose visual id
 13. Adult appearance
 14. Elegant, confident, mysterious presence
 
-**Permitted variations:** Different expressions (smile, thoughtful, focused, working, analyzing, curious, satisfied, concerned), poses, clothing, environments (tech, digital, futuristic, everyday, night landscapes), perspectives — **always same character, not new identity.**
+**Permitted variations:** Different expressions (smile, thoughtful, focused, working, analyzing, curious, satisfied, concerned), poses, clothing, environments (tech, digital, futuristic, everyday, night landscapes, **minimalist solid dark**), perspectives — **always same character, not new identity.**
 
 ---
 
@@ -236,6 +238,47 @@ The character must always remain recognizable as Helmorax, regardless of changes
 
 ---
 
+## v1.2 Minimalist Generation Prompt Variant
+
+```text
+Create a highly detailed square 1:1 anime-style portrait of Helmorax, an original adult female AI agent, with an elegant, subtly gothic aesthetic inspired by Japanese dark fantasy anime.
+
+She has delicate angular facial features, fair skin, subtle freckles, intense violet almond-shaped eyes, long black eyelashes, dark eyebrows, and slightly parted natural pink lips.
+
+Her expression is calm, confident, intelligent, mysterious and emotionally composed.
+
+Her long obsidian-black hair is styled in a voluminous messy high bun, with loose wavy strands framing her face and cascading over her shoulders, illuminated by subtle purple rim lighting.
+
+She wears a matte black hooded jacket with the hood resting behind her shoulders, a fitted black top with a moderately pronounced V-neckline, a black choker with a silver metallic ring, a delicate necklace with a faceted purple crystal pendant, a matching geometric crystal earring and several discreet silver ear piercings.
+
+Three-quarter portrait, head slightly raised, looking toward the right.
+
+Background: Solid minimalist dark — graphite grey (#202024), deep black (#0b0710), dark violet (#160b20), or obsidian (#1a1024). No complex scenes, landscapes, moons, portals, or flowers. Character as central focus.
+
+Official Obsidian brand palette:
+Deep black: #0b0710
+Obsidian: #1a1024
+Primary purple: #b44cff
+Light purple: #e6c8ff
+Lavender white: #f3eaff
+Graphite grey: #202024
+Dark violet: #160b20
+
+Cinematic lighting, deep shadows, refined anime linework, detailed hair, elegant gothic atmosphere, sophisticated visual identity, high contrast, polished digital illustration.
+
+No text, no watermark, no Akatsuki symbols, no existing anime character, no excessive gothic ornaments.
+
+Designed as a recognizable Telegram avatar and long-term AI agent mascot.
+
+Maintain strict character consistency with the original Helmorax reference image.
+
+Preserve her facial structure, violet eyes, obsidian-black hair, signature hairstyle, freckles, gothic accessories, feminine appearance and recognizable visual identity.
+
+The character must always remain recognizable as Helmorax, regardless of changes in pose, expression, clothing, environment or artistic composition.
+```
+
+---
+
 ## Asset Gallery
 
 ### Full Body References
@@ -258,6 +301,14 @@ The character must always remain recognizable as Helmorax, regardless of changes
 |------|-------------|
 | `assets/identity/additional/reference_sheet_360.png` | 6 angles, 8 expressions, garment construction, detail close-ups, identity profile |
 | `assets/identity/additional/turnaround_sheet.png` | 4 main views, portrait close-ups, Obsidian palette panel |
+
+### Branding Assets
+| File | Description |
+|------|-------------|
+| `assets/branding/signature.svg` | Vertical institutional signature |
+| `assets/branding/signature_horizontal.svg` | Horizontal institutional signature |
+| `assets/branding/signature_compact.svg` | Compact institutional signature |
+| `assets/branding/symbol.svg` | Isolated brand symbol |
 
 ---
 
@@ -294,7 +345,7 @@ identity:
 
 ## Related Documents
 
-- [Personality](PERSONALITY.md) — Behavioral identity (Obsidian Unfiltered v1.1)
+- [Personality](PERSONALITY.md) — Behavioral identity (Obsidian Unfiltered v1.2)
 - [Behavior](BEHAVIOR.md) — Behavioral modes and guidelines
 - [Conversation](CONVERSATION.md) — Conversational identity
 - [Voice Identity](VOICE_IDENTITY.md) — Vocal specifications

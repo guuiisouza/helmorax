@@ -7,7 +7,7 @@ Official registry of creators and contributors to the Helmorax AI agent project.
 
 ## Original Creator & Project Founder
 
-**Guilherme**  
+**Guilherme Lemos de Souza**  
 *GitHub: [@guuiisouza](https://github.com/guuiisouza)*
 
 | Role | Description |
@@ -21,9 +21,9 @@ Official registry of creators and contributors to the Helmorax AI agent project.
 
 ### Attribution Statement
 
-> **Helmorax is an original AI agent project created and conceptualized by Guilherme.**  
+> **Helmorax is an original AI agent project created and conceptualized by Guilherme Lemos de Souza.**  
 > Its visual identity, Obsidian aesthetic, character design, personality, behavioral framework, and conversational identity were developed under his creative direction, with AI-assisted tools.  
-> **Created by Guilherme — 2026**
+> **Created by Guilherme Lemos de Souza — 2026**
 
 ---
 
@@ -65,13 +65,13 @@ This project was developed with AI-assisted tools under the creative direction a
 | Category | License | Notes |
 |----------|---------|-------|
 | **Source Code** | MIT | Project default — see [LICENSE](LICENSE) |
-| **Visual Identity Assets** | **Creator IP** | Not MIT — Guilherme (AI-assisted creation) |
-| **Character Design** | **Creator IP** | Not MIT — Guilherme (AI-assisted creation) |
-| **Personality/Behavioral Specs** | **Creator IP** | Not MIT — Guilherme (AI-assisted creation) |
-| **Identity Documentation** | **Creator IP** | Not MIT — Guilherme (AI-assisted creation) |
-| **Prompts/Specifications** | **Creator IP** | Not MIT — Guilherme (AI-assisted creation) |
+| **Visual Identity Assets** | **Creator IP** | Not MIT — Guilherme Lemos de Souza (AI-assisted creation) |
+| **Character Design** | **Creator IP** | Not MIT — Guilherme Lemos de Souza (AI-assisted creation) |
+| **Personality/Behavioral Specs** | **Creator IP** | Not MIT — Guilherme Lemos de Souza (AI-assisted creation) |
+| **Identity Documentation** | **Creator IP** | Not MIT — Guilherme Lemos de Souza (AI-assisted creation) |
+| **Prompts/Specifications** | **Creator IP** | Not MIT — Guilherme Lemos de Souza (AI-assisted creation) |
 
-**Principle:** Code ≠ Creative Works. The MIT license applies to software code. Visual identity, character design, personality specifications, and creative documentation remain the intellectual property of their creator (Guilherme), produced with AI-assisted tools.
+**Principle:** Code ≠ Creative Works. The MIT license applies to software code. Visual identity, character design, personality specifications, and creative documentation remain the intellectual property of their creator (Guilherme Lemos de Souza), produced with AI-assisted tools.
 
 **No exclusive copyright declared** on AI-generated elements without verifying applicable conditions. Distinction preserved between:
 - Conceptual authorship
@@ -95,11 +95,13 @@ HELMORAX
 
 OBSIDIAN UNFILTERED
 
-Created by Guilherme
+CREATED BY
 
-Original Concept & Creative Direction by Guilherme
+Guilherme Lemos de Souza
 
-Visual Identity & Personality Design by Guilherme
+Original Concept & Creative Direction
+
+Visual Identity & Personality Design
 
 AI-Assisted Development
 
@@ -108,12 +110,12 @@ Established in 2026
 
 ### Compact
 ```
-Helmorax — Created by Guilherme.
+Helmorax — Created by Guilherme Lemos de Souza.
 ```
 
 ### Portuguese
 ```
-Helmorax — Criada e idealizada por Guilherme.
+Helmorax — Criada e idealizada por Guilherme Lemos de Souza.
 ```
 
 ---
