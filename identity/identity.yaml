@@ -1,0 +1,234 @@
+# Helmorax — Visual Identity Configuration (Obsidian v1.0)
+# Runtime-parseable specification for visual identity integration
+# Version: 1.0 | Status: Official | Creator: Guilherme
+
+identity:
+  name: "Helmorax"
+  representation: "Original female AI agent"
+  visual_identity: "Obsidian"
+  gender_presentation: "Feminine"
+  appearance: "Adult"
+  artistic_style: "Japanese anime"
+  aesthetic: "Elegant subtle gothic"
+  primary_color: "#b44cff"
+  background_color: "#0b0710"
+  surface_color: "#1a1024"
+  highlight_color: "#e6c8ff"
+  text_color: "#f3eaff"
+  eye_color: "Violet"
+  hair_color: "Obsidian black"
+  hairstyle: "Messy high bun with long loose strands"
+  signature_accessories:
+    - "Black choker with metallic ring"
+    - "Faceted violet crystal pendant"
+    - "Geometric crystal earring"
+    - "Discreet silver ear piercings"
+  reference_image: "assets/identity/official/telegram_avatar.png"
+  character_consistency: true
+  identity_status: "Official"
+
+color_palette:
+  deep_black:
+    hex: "#0b0710"
+    usage:
+      - "Main backgrounds"
+      - "Deep shadows"
+      - "Avatar outer areas"
+      - "Dark mode interfaces"
+      - "Contrast elements"
+      - "Night environments"
+    meaning: "Mystery, discretion, depth, elegance"
+  obsidian:
+    hex: "#1a1024"
+    usage:
+      - "Surfaces"
+      - "Clothing"
+      - "Hair"
+      - "Secondary elements"
+      - "UI components"
+      - "Cards and panels"
+      - "Shadow-to-light transitions"
+    meaning: "Sophistication, stability, visual depth"
+  primary_purple:
+    hex: "#b44cff"
+    usage:
+      - "Eye irises"
+      - "Violet lighting"
+      - "Moon"
+      - "Glowing contours"
+      - "Crystals"
+      - "Interactive elements"
+      - "Graphic highlights"
+      - "Activity indicators"
+      - "Visual identifiers"
+    meaning: "Intelligence, technology, autonomy, creativity, energy"
+  light_purple:
+    hex: "#e6c8ff"
+    usage:
+      - "Glowing reflections"
+      - "Delicate highlights"
+      - "Crystals"
+      - "Secondary lighting"
+      - "Complementary graphic elements"
+      - "UI details"
+    meaning: "Balance, elegance, refinement"
+  lavender_white:
+    hex: "#f3eaff"
+    usage:
+      - "Text"
+      - "Important information"
+      - "High-contrast elements"
+      - "Clear highlights"
+      - "Typography"
+      - "Small glowing reflections"
+    meaning: "Clarity, precision, legibility"
+
+composition:
+  avatar:
+    format: "square_1:1"
+    framing: "circular"
+    subject_placement: "foreground_primary"
+    crop: "bust_to_head"
+    perspective: "three_quarter"
+    head_position: "slightly_raised"
+    border: "thin_luminous_violet_circular"
+    outer_area: "deep_black"
+    lighting: "backlight_from_moon_violet_rim_on_hair_shoulders"
+    shadows: "deep_high_contrast"
+    finish: "detailed_digital_clean_anime_linework"
+    prohibited_elements:
+      - "text"
+      - "watermarks"
+      - "typographic_elements"
+      - "fictional_organization_symbols"
+
+environment:
+  original_avatar_background:
+    elements:
+      - "large_luminous_violet_full_moon"
+      - "detailed_lunar_texture_craters"
+      - "night_sky_black_purple"
+      - "dark_clouds_moon_lit_edges"
+      - "cherry_blossom_branches_left"
+      - "violet_cherry_blossoms"
+      - "floating_luminous_petals"
+      - "distant_mountain_silhouettes"
+      - "traditional_japanese_torii_gate_lower_right"
+      - "soft_violet_mist"
+    atmosphere: "contemplative_silent_mysterious_sophisticated"
+    note: "Future representations may use different environments (technological, digital, futuristic, minimalist) while preserving physical/chromatic identity"
+
+assets:
+  official_avatar: "assets/identity/official/telegram_avatar.png"
+  full_body_references:
+    front: "assets/identity/full_body/front.png"
+    back: "assets/identity/full_body/back.png"
+    left_profile: "assets/identity/full_body/left_profile.png"
+    right_profile: "assets/identity/full_body/right_profile.png"
+    three_quarter_front: "assets/identity/full_body/three_quarter_front.png"
+    three_quarter_back: "assets/identity/full_body/three_quarter_back.png"
+  portraits:
+    three_quarter_front: "assets/identity/portraits/three_quarter_front.png"
+  additional_reference_sheets:
+    reference_sheet_360: "assets/identity/additional/reference_sheet_360.png"
+    turnaround_sheet: "assets/identity/additional/turnaround_sheet.png"
+
+manifest_path: "assets/identity/manifest.json"
+credits_path: "assets/identity/CREDITS.md"
+
+generation_prompt: |
+  Create a highly detailed square 1:1 anime-style portrait of Helmorax, an original adult female AI agent, with an elegant, subtly gothic aesthetic inspired by Japanese dark fantasy anime.
+
+  She has delicate angular facial features, fair skin, subtle freckles, intense violet almond-shaped eyes, long black eyelashes, dark eyebrows, and slightly parted natural pink lips.
+
+  Her expression is calm, confident, intelligent, mysterious and emotionally composed.
+
+  Her long obsidian-black hair is styled in a voluminous messy high bun, with loose wavy strands framing her face and cascading over her shoulders, illuminated by subtle purple rim lighting.
+
+  She wears a matte black hooded jacket with the hood resting behind her shoulders, a fitted black top with a moderately pronounced V-neckline, a black choker with a silver metallic ring, a delicate necklace with a faceted purple crystal pendant, a matching geometric crystal earring and several discreet silver ear piercings.
+
+  Three-quarter portrait, head slightly raised, looking toward the right.
+
+  The background features a large luminous violet full moon, dark clouds, Japanese cherry blossom branches, floating purple petals, distant mountain silhouettes and a traditional Japanese torii gate.
+
+  Use a circular composition surrounded by a luminous violet border, with deep black outside the circle.
+
+  Official Obsidian brand palette:
+  Deep black: #0b0710
+  Obsidian: #1a1024
+  Primary purple: #b44cff
+  Light purple: #e6c8ff
+  Lavender white: #f3eaff
+
+  Cinematic lighting, deep shadows, refined anime linework, detailed hair, elegant gothic atmosphere, sophisticated visual identity, high contrast, polished digital illustration.
+
+  No text, no watermark, no Akatsuki symbols, no existing anime character, no excessive gothic ornaments.
+
+  Designed as a recognizable Telegram avatar and long-term AI agent mascot.
+
+  Maintain strict character consistency with the original Helmorax reference image.
+
+  Preserve her facial structure, violet eyes, obsidian-black hair, signature hairstyle, freckles, gothic accessories, feminine appearance and recognizable visual identity.
+
+  The character must always remain recognizable as Helmorax, regardless of changes in pose, expression, clothing, environment or artistic composition.
+
+consistency_rules:
+  priority_preservation:
+    1: "Facial structure"
+    2: "Violet eyes"
+    3: "Obsidian-black hair"
+    4: "Signature messy high bun with loose strands"
+    5: "Discrete freckles"
+    6: "Feminine features"
+    7: "Black choker with metallic ring"
+    8: "Violet crystal pendant necklace"
+    9: "Geometric crystal earring + discrete silver piercings"
+    10: "Moderate gothic aesthetic"
+    11: "Obsidian color palette"
+    12: "Anime artistic style"
+    13: "Adult appearance"
+    14: "Elegant, confident, mysterious presence"
+  permitted_variations:
+    expressions: ["smiling", "thoughtful", "focused", "working", "analyzing", "curious", "satisfied", "concerned"]
+    poses: "contextual"
+    clothing: "contextual"
+    environments: ["technological", "digital", "futuristic", "everyday", "night_landscapes"]
+    perspectives: "various"
+  constraint: "Same character, not new identity"
+
+restrictions:
+  prohibited_elements:
+    - "Akatsuki symbols"
+    - "Fictional organization logos"
+    - "Direct known character reproduction"
+    - "Permanent eye color changes"
+    - "Permanent hair color changes"
+    - "Radical facial structure modifications"
+    - "Unjustified Obsidian palette substitution"
+    - "Excessive gothic elements"
+    - "Excessive neon effects"
+    - "Exaggerated makeup"
+    - "Excessive sexualization"
+    - "Exaggerated body proportions"
+    - "Childish appearance"
+    - "Grotesque elements"
+    - "Visual pollution"
+    - "Watermarks"
+    - "Unnecessary character text"
+    - "Recognition-compromising elements"
+
+creator_attribution:
+  name: "Guilherme"
+  roles:
+    - "Original Creator"
+    - "Project Founder"
+    - "Original Concept Designer"
+    - "Creative Director"
+    - "Visual Identity Designer"
+    - "Personality Designer"
+  signature: "Helmorax — Created by Guilherme."
+  established: 2026
+  development_method: "AI-assisted"
+
+status: "Official"
+version: "1.0"
