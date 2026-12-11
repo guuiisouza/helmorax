@@ -9,9 +9,9 @@ set -euo pipefail
 # ============================================================================
 AZURE_REGION="southbrazil"           # Azure region for lowest latency
 VM_SIZE="Standard_B4ms"              # 4 vCPU, 16 GiB (avoids OOM)
-RESOURCE_GROUP="helmorax-rg"
-VM_NAME="helmorax-vm"
-ADMIN_USER="gui"                     # non-root user for OpenClaw
+RESOURCE_GROUP="<resource-group>"
+VM_NAME="<vm-name>"
+ADMIN_USER="<usuario>"                     # non-root user for OpenClaw
 SSH_PUBLIC_KEY="YOUR_ED25519_PUBLIC_KEY_HERE"  # paste your ~/.ssh/id_ed25519.pub
 MY_MANAGEMENT_IP="YOUR_HOME_OFFICE_IP/32"      # CIDR for NSG rule (port 22)
 # ============================================================================
@@ -92,6 +92,7 @@ bootstrap_vm() {
     log "Creating OpenClaw workspace directory..."
     mkdir -p /home/$ADMIN_USER/.openclaw/workspace
     chown -R $ADMIN_USER:$ADMIN_USER /home/$ADMIN_USER/.openclaw
+    # Note: replace <usuario> with actual username before running
 
     log "VM bootstrap complete. Next steps:"
     echo "  1. Copy openclaw.example.json to openclaw.json and fill in secrets"

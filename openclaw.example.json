@@ -25,7 +25,7 @@
         "apiKey": "${GOOGLE_AI_API_KEY}"
       }
     },
-    "workspace": "/home/gui/.openclaw/workspace",
+    "workspace": "~/.openclaw/workspace",
     "thinkingDefault": "low",
     "systemAgent": {
       "agentId": "main"
@@ -42,8 +42,8 @@
   "entries": {
     "main": {
       "name": "main",
-      "workspace": "/home/gui/.openclaw/workspace",
-      "agentDir": "/home/gui/.openclaw/agents/main/agent",
+      "workspace": "~/.openclaw/workspace",
+      "agentDir": "~/.openclaw/agents/main/agent",
       "identity": {
         "name": "main"
       }
@@ -51,7 +51,7 @@
     "api-integration-engineer": {
       "name": "API integration engineer",
       "description": "Builds and tests scoped API integrations against the written contract and test data, noting failure cases and who may deploy.",
-      "workspace": "/home/gui/.openclaw/workspace-api-integration-engineer",
+      "workspace": "~/.openclaw/workspace-api-integration-engineer",
       "identity": {
         "name": "API integration engineer",
         "avatar": "avatars/blobster.svg"
@@ -60,7 +60,7 @@
     "conference-opportunity-scout": {
       "name": "Conference opportunity scout",
       "description": "Finds conferences to speak at or attend, tracks deadlines, and drafts proposals but never applies, publishes, books, or contacts organizers.",
-      "workspace": "/home/gui/.openclaw/workspace-conference-opportunity-scout",
+      "workspace": "~/.openclaw/workspace-conference-opportunity-scout",
       "identity": {
         "name": "Conference opportunity scout",
         "avatar": "avatars/blobster.svg"

@@ -36,7 +36,7 @@ Save the **private key** (`~/.ssh/helmorax_ed25519`) securely — never share, n
 
 ```bash
 az group create \
-  --name helmorax-rg \
+  --name <resource-group> \
   --location southbrazil
 ```
 
@@ -44,11 +44,11 @@ az group create \
 
 ```bash
 az vm create \
-  --resource-group helmorax-rg \
-  --name helmorax-vm \
+  --resource-group <resource-group> \
+  --name <vm-name> \
   --image Ubuntu2404 \
   --size Standard_B4ms \
-  --admin-username gui \
+  --admin-username <usuario> \
   --ssh-key-values "ssh-ed25519 AAAAC3... your@email" \
   --public-ip-sku Standard \
   --nsg-rule SSH \
@@ -63,17 +63,17 @@ Get your current public IP:
 
 ```bash
 curl -s https://api.ipify.org
-# → 203.0.113.42 (example)
+# → <seu-ip-publico> (exemplo)
 ```
 
 Update the default SSH rule:
 
 ```bash
 az network nsg rule update \
-  --resource-group helmorax-rg \
-  --nsg-name helmorax-vmNSG \
+  --resource-group <resource-group> \
+  --nsg-name <vm-name>NSG \
   --name default-allow-ssh \
-  --source-address-prefixes "203.0.113.42/32" \
+  --source-address-prefixes "<seu-ip-publico>/32" \
   --priority 1000 \
   --output none
 ```
@@ -81,14 +81,14 @@ az network nsg rule update \
 Verify:
 
 ```bash
-az network nsg rule show -g helmorax-rg --nsg-name helmorax-vmNSG -n default-allow-ssh --query "{source:sourceAddressPrefix,port:destinationPortRange,access:access}" -o table
+az network nsg rule show -g <resource-group> --nsg-name <vm-name>NSG -n default-allow-ssh --query "{source:sourceAddressPrefix,port:destinationPortRange,access:access}" -o table
 ```
 
 ### 2.4 Get VM Public IP
 
 ```bash
-az vm show -d -g helmorax-rg -n helmorax-vm --query publicIps -o tsv
-# → 20.204.x.x (save this for SSH)
+az vm show -d -g <resource-group> -n <vm-name> --query publicIps -o tsv
+# → <ip-publico-da-vm> (salve para SSH)
 ```
 
 ---
@@ -98,7 +98,7 @@ az vm show -d -g helmorax-rg -n helmorax-vm --query publicIps -o tsv
 ### 3.1 Connect
 
 ```bash
-ssh -i ~/.ssh/helmorax_ed25519 gui@20.204.x.x
+ssh -i ~/.ssh/helmorax_ed25519 <usuario>@<ip-publico-da-vm>
 ```
 
 ### 3.2 Run Bootstrap Script
@@ -146,7 +146,7 @@ mkdir -p ~/.openclaw/workspace
 ### 4.1 Talk to BotFather
 
 1. Open Telegram → search `@BotFather` → `/start`
-2. `/newbot` → name: `helmorax` → username: `helmorax_bot` (must end in `_bot`)
+2. `/newbot` → name: `helmorax` → username: `<seu-bot>_bot` (must end in `_bot`)
 3. Save the **bot token**: `123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ` (placeholder)
 
 ### 4.2 Configure Bot
@@ -245,7 +245,7 @@ openclaw gateway pair
 
 ### 8.3 Complete Pairing in Telegram
 
-1. Open Telegram → search your bot (`@helmorax_bot`)
+1. Open Telegram → search your bot (`@<seu-bot>_bot`)
 2. Send `/start`
 3. Bot replies: "Send the pairing code to link this chat."
 4. Send the code: `XXXX-YYYY-ZZZZ`
@@ -295,7 +295,7 @@ Wants=network-online.target docker.service
 Type=simple
 User=gui
 Group=docker
-WorkingDirectory=/home/gui/.openclaw/workspace
+WorkingDirectory=~/.openclaw/workspace
 ExecStart=/usr/local/bin/openclaw gateway start
 Restart=always
 RestartSec=10
