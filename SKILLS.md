@@ -1,3 +1,4 @@
+<!-- Autor: Guilherme Lemos de Souza — Licença MIT -->
 # Installed Skills
 
 This file documents all skills installed in the helmorax OpenClaw gateway. Every skill is verified by **skill-vetter** before being enabled.

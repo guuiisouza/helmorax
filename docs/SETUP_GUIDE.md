@@ -1,3 +1,4 @@
+<!-- Autor: Guilherme Lemos de Souza — Licença MIT -->
 # helmorax Setup Guide: Azure VM → OpenClaw Gateway → Telegram Bot
 
 This guide documents every step from provisioning the Azure VM to a working OpenClaw gateway with a paired Telegram bot. Sensitive values are replaced with `PLACEHOLDER` — fill in your own.

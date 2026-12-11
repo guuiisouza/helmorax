@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Autor: Guilherme Lemos de Souza — Licença MIT
 # helmorax - OpenClaw on Azure VM installation script
 # Run as root or with sudo on a fresh Ubuntu 24.04 LTS VM
 

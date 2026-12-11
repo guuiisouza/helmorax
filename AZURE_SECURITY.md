@@ -1,3 +1,4 @@
+<!-- Autor: Guilherme Lemos de Souza — Licença MIT -->
 # Azure Security Rules for helmorax
 
 This document defines the security baseline for the helmorax Azure VM running the OpenClaw gateway. All rules are enforced via Azure Policy, NSG, and VM hardening.

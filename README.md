@@ -1,3 +1,4 @@
+<!-- Autor: Guilherme Lemos de Souza — Licença MIT -->
 # helmorax
 
 **OpenClaw on Azure**: a hardened, single-tenant OpenClaw gateway running on an Ubuntu VM, serving a Telegram bot with NVIDIA Nemotron 3 Ultra for text and Google Gemini 2.5 Flash for images.
@@ -177,14 +178,16 @@ Model config lives in `openclaw.json` (managed via `openclaw config`). No API ke
 
 ---
 
-## License
+## Autor e licença
 
-Proprietary, all rights reserved. Viewing this repository to evaluate the author's infrastructure and security practices is permitted; reuse of configuration, scripts, or architecture diagrams is not.
+**Autor:** Guilherme Lemos de Souza (GitHub: [guuiisouza](https://github.com/guuiisouza))
 
-Third-party components (OpenClaw, Docker, NVIDIA NIM, Google AI, Telegram Bot API) keep their own licenses.
+**Licença:** MIT — veja o arquivo [LICENSE](LICENSE) para detalhes.
 
 ---
 
-## Author
+## License
 
-Guilherme Lemos de Souza
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+Third-party components (OpenClaw, Docker, NVIDIA NIM, Google AI, Telegram Bot API) keep their own licenses.

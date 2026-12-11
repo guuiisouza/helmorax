@@ -1,3 +1,4 @@
+<!-- Autor: Guilherme Lemos de Souza — Licença MIT -->
 # AGENTS.md - Your Workspace
 
 Keep workspace conventions here. Personality and tone belong in `SOUL.md`.
