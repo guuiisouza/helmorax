@@ -17,9 +17,12 @@ This document defines the security baseline for the helmorax Azure VM running th
 | `allow-outbound-skills` | Outbound | 130 | Any | `registry.openclaw.ai`, `raw.githubusercontent.com` | 443 | TCP | Allow | Skill registry, skill source |
 | `allow-outbound-docker` | Outbound | 140 | Any | `download.docker.com`, `registry-1.docker.io`, `auth.docker.io` | 443 | TCP | Allow | Docker image pulls |
 | `allow-outbound-apt` | Outbound | 150 | Any | `archive.ubuntu.com`, `security.ubuntu.com` | 80, 443 | TCP | Allow | Ubuntu package updates |
+| `allow-outbound-tailscale` | Outbound | 160 | Any | `*.tailscale.com`, `controlplane.tailscale.com` | 443, 3478 | TCP, UDP | Allow | Tailscale mesh VPN (control + DERP) |
 | `deny-all-other-outbound` | Outbound | 4096 | * | * | * | * | Deny | Explicit deny for defense in depth |
 
 > **Note:** Outbound rules are allow-listed by FQDN where possible. If Azure Firewall is added later, use FQDN tags.
+
+**No inbound rule for dashboard port (18789)** — Dashboard is exposed exclusively via **Tailscale Serve** over the mesh VPN. No public Azure port, no NSG rule, no Cloudflare Tunnel.
 
 ## SSH Hardening (VM level)
 
@@ -79,6 +82,7 @@ Banner /etc/ssh/banner
 - [ ] Kernel hardening via `sysctl.d/99-helmorax.conf` (IPv6 disable if unused, TCP SYN cookies, etc.)
 - [ ] Docker daemon: `userns-remap`, `live-restore`, `no-new-privileges` default
 - [ ] OpenClaw container: `read-only`, `cap-drop=ALL`, `security-opt=no-new-privileges`, `user=10001:10001`
+- [ ] Tailscale installed, `tailscale up --ssh`, `tailscale serve --bg 18789` for dashboard
 
 ## Monitoring & Alerting (Azure Monitor)
 
@@ -91,6 +95,7 @@ Banner /etc/ssh/banner
 | `Disk space < 10%` | — | Email |
 | `OpenClaw gateway down` | Custom log query (heartbeat missing 5 min) | Email + PagerDuty |
 | `Key Vault secret access anomaly` | Unusual access pattern | Email |
+| `Tailscale peer disconnected` | VM offline > 10 min | Email |
 
 ## Incident Response
 
@@ -98,12 +103,14 @@ Banner /etc/ssh/banner
 2. **Suspected container escape** → `docker stop $(docker ps -q)`, snapshot disk, redeploy from clean image.
 3. **Secret leak** → Rotate in Key Vault immediately, revoke old, audit access logs.
 4. **NSG misconfiguration** → Azure Policy auto-denies; if bypassed, `az network nsg rule list` + revert.
+5. **Tailscale compromise** → Revoke device in Tailscale admin console, rotate auth keys, review ACLs.
 
 ## Change Management
 
 - All infra changes via **Terraform** (planned) or Azure CLI with `--output json` logged.
 - No manual `az` commands in production without PR/approval (enforced by policy).
 - NSG rule changes require **two-person approval** (documented in ticket).
+- Tailscale ACL changes reviewed before apply.
 
 ---
 

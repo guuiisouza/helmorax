@@ -12,6 +12,7 @@ This guide documents every step from provisioning the Azure VM to a working Open
 - `ssh` client (Ed25519 key pair generated locally)
 - Domain/admin access to create Telegram bot (BotFather)
 - Accounts for model providers: NVIDIA NIM, Google AI Studio
+- Tailscale account (for dashboard access via Tailscale Serve)
 
 ---
 
@@ -92,6 +93,25 @@ az vm show -d -g <resource-group> -n <vm-name> --query publicIps -o tsv
 # → <ip-publico-da-vm> (salve para SSH)
 ```
 
+### 2.5 Tailscale Setup (for Dashboard Access)
+
+```bash
+# On VM (after SSH)
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up --ssh
+# Authenticate via the URL shown
+
+# On your local machine
+tailscale up
+# Now you can reach the VM via Tailscale IP
+
+# Enable Tailscale Serve for OpenClaw dashboard (port 18789)
+sudo tailscale serve --bg 18789
+# Dashboard available at: http://<tailscale-ip>:18789 (only over Tailscale)
+```
+
+**No Azure NSG rule needed for dashboard port** — Tailscale mesh VPN handles access with ACLs.
+
 ---
 
 ## 3. VM Bootstrap (via SSH)
@@ -100,6 +120,8 @@ az vm show -d -g <resource-group> -n <vm-name> --query publicIps -o tsv
 
 ```bash
 ssh -i ~/.ssh/helmorax_ed25519 <usuario>@<ip-publico-da-vm>
+# Or via Tailscale:
+ssh -i ~/.ssh/helmorax_ed25519 <usuario>@<tailscale-ip>
 ```
 
 ### 3.2 Run Bootstrap Script
@@ -201,11 +223,37 @@ openclaw config set models.nvidia/google/diffusiongemma-26b-a4b-it.apiKey "nvapi
 openclaw config set models.google/gemini-2.5-flash.apiKey "AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 ```
 
-### 6.3 Verify Config
+### 6.3 Configure Models, Tools, and Features
+
+```bash
+# Default reasoning: low (balanced effort)
+openclaw config set models.nvidia/nemotron-3-ultra-550b-a55b.reasoning low
+
+# Image model: auto-analyze received images
+openclaw config set models.google/gemini-2.5-flash.autoAnalyzeImages true
+
+# Web search: DuckDuckGo with web_fetch enabled
+openclaw config set webSearch.provider duckduckgo
+openclaw config set webSearch.webFetchEnabled true
+
+# Tool profile: coding (restricted)
+openclaw config set tools.profile coding
+
+# Voice: Edge TTS, pt-BR-ThalitaMultilingualNeural, audio-only-on-audio-inbound
+openclaw config set tts.provider microsoft
+openclaw config set tts.providers.microsoft.voice pt-BR-ThalitaMultilingualNeural
+openclaw config set tts.auto inbound
+openclaw config set tts.mode final
+```
+
+### 6.4 Verify Config
 
 ```bash
 openclaw config get models
 openclaw config get channels.telegram
+openclaw config get tts
+openclaw config get webSearch
+openclaw config get tools.profile
 # Confirm secrets are set (values shown as ***)
 ```
 
@@ -220,6 +268,8 @@ openclaw skills install skill-vetter
 openclaw skills install self-improving-agent
 openclaw skills install superpowers
 openclaw skills install e2e
+openclaw skills install resume-cv-builder
+openclaw skills install voice-stt-tts
 
 # List installed
 openclaw skills list
@@ -233,7 +283,7 @@ openclaw skills list
 
 ```bash
 openclaw gateway start
-# Should show: "Gateway started on http://localhost:8080"
+# Should show: "Gateway started on http://localhost:18789"
 ```
 
 ### 8.2 Pair Telegram (one-time)
@@ -270,27 +320,41 @@ Expected: Bot replies in Portuguese.
 Qual a capital da França?
 ```
 
-Expected: "Paris."
+Expected: "Paris." (simple factual question → direct 1-2 sentence answer)
 
-Send an image → Bot describes it (Gemini 2.5 Flash).
+Send an image → Bot describes it automatically (Gemini 2.5 Flash auto-analyze).
 
 ```
 Crie um script Python que faça X
 ```
 
-Expected: Code response (Nemotron 3 Ultra).
+Expected: Code response (Nemotron 3 Ultra). For large tasks: plans steps first, reviews reasoning, then delivers complete response.
+
+Send an audio message → Bot transcribes (STT), processes, replies in audio (TTS, Edge pt-BR-ThalitaMultilingualNeural, no emojis in speech).
 
 ---
 
-## 10. Optional: Run as systemd Service (Production)
+## 10. Access Dashboard via Tailscale Serve
+
+```bash
+# On your local machine (with Tailscale up)
+# Dashboard URL: http://<tailscale-vm-ip>:18789
+# Or via Tailscale MagicDNS: http://<vm-name>.ts.net:18789
+```
+
+**No Azure public IP, no NSG rule, no port forwarding needed.**
+
+---
+
+## 11. Optional: Run as systemd Service (Production)
 
 Create `/etc/systemd/system/openclaw-gateway.service`:
 
 ```ini
 [Unit]
 Description=OpenClaw Gateway
-After=network-online.target docker.service
-Wants=network-online.target docker.service
+After=network-online.target docker.service tailscale.service
+Wants=network-online.target docker.service tailscale.service
 
 [Service]
 Type=simple
@@ -317,7 +381,7 @@ sudo systemctl status openclaw-gateway
 
 ---
 
-## 11. Backup & Recovery
+## 12. Backup & Recovery
 
 ### What to Back Up
 
@@ -327,30 +391,35 @@ sudo systemctl status openclaw-gateway
 | Workspace data | `~/.openclaw/workspace/` | Daily |
 | SSH keys | `~/.ssh/` | Once (rotate annually) |
 | Azure Key Vault secrets | Azure portal / `az keyvault secret backup` | After every rotation |
+| Tailscale state | `/var/lib/tailscale/` | Before major changes |
 
 ### Recovery Procedure
 
 1. Provision new VM (same steps 1–3)
-2. Restore `openclaw.json` and workspace
-3. `openclaw gateway start` → `openclaw gateway pair`
-4. Re-pair Telegram (new pairing code)
+2. Install Tailscale, `tailscale up --ssh`
+3. Restore `openclaw.json` and workspace
+4. `openclaw gateway start` → `openclaw gateway pair`
+5. Re-pair Telegram (new pairing code)
 
 ---
 
-## 12. Troubleshooting
+## 13. Troubleshooting
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
 | `OOM Killed` | 4 GiB VM too small | Resize to `Standard_B4ms` (16 GiB) + swap |
 | `Model 404` | Google renamed model | Update `openclaw.json`: `google/gemini-3.5-flash-lite` |
-| `Skill 429` | Missing API key (Brave Search) | Set `BRAVE_API_KEY` or use `web_fetch` |
+| `Skill 429` | Missing API key (Brave Search) | Switched to DuckDuckGo; ensure `webFetchEnabled: true` |
 | `Gateway conflict` | Two agents on same port | Separate Docker networks/ports per agent |
 | `Telegram no reply` | Pairing expired / wrong chat | Re-run `openclaw gateway pair` |
 | `SSH refused` | NSG rule wrong IP | Update NSG source prefix to current IP |
+| `Dashboard unreachable` | Tailscale down / Serve not running | `tailscale up --ssh`; `sudo tailscale serve --bg 18789` |
+| `TTS not working` | Wrong voice/provider config | Verify `tts.providers.microsoft.voice = pt-BR-ThalitaMultilingualNeural` |
+| `Images not auto-analyzed` | `autoAnalyzeImages` not set | `openclaw config set models.google/gemini-2.5-flash.autoAnalyzeImages true` |
 
 ---
 
-## 13. Security Checklist (Post-Setup)
+## 14. Security Checklist (Post-Setup)
 
 - [ ] NSG inbound 22/tcp → **only your management IP**
 - [ ] SSH: key-only, root login disabled, Ed25519
@@ -362,6 +431,10 @@ sudo systemctl status openclaw-gateway
 - [ ] Automatic Ubuntu security updates enabled
 - [ ] Azure Defender for Cloud on VM
 - [ ] Boot Diagnostics enabled
+- [ ] Tailscale ACLs restrict dashboard access
+- [ ] **No public Azure ports for dashboard** (Tailscale Serve only)
+- [ ] Web search: DuckDuckGo (no Brave API key needed)
+- [ ] Voice: STT on audio inbound, TTS (Edge pt-BR-ThalitaMultilingualNeural) only on audio inbound
 
 ---
 

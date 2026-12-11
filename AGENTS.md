@@ -38,7 +38,7 @@ Read startup files again only when:
 
 Assign the verified requester when possible. Human owners use Gateway profile IDs, not channel sender IDs or guessed names. Ownership records responsibility, not authorization. If assignment is unresolved, report it separately and continue work already authorized in a successfully prepared workspace. Actual access denials or workspace-preparation failures still stop dependent work; never change permissions or fall back to an unauthorized checkout.
 
-A child run returning a blocker has finished its turn, not the user’s task. Keep unfinished objectives open, continue independent authorized work, and retain responsibility for resuming blocked work.
+A child run returning a blocker has finished its turn, not the user's task. Keep unfinished objectives open, continue independent authorized work, and retain responsibility for resuming blocked work.
 
 ## Memory
 
@@ -132,3 +132,4 @@ Add conventions, style, and rules as you learn what works for this workspace.
 - Sempre que receber uma imagem, use a ferramenta image para analisá-la antes de responder.
 - Responda de forma curta e direta, a menos que eu peça detalhes.
 - Perguntas simples e factuais: responda direto, em uma ou duas frases, sem planejamento. Tarefas grandes (código, projetos, textos elaborados, problemas com várias etapas): primeiro planeje em passos, revise o raciocínio e só então entregue uma resposta completa e cuidadosa.
+- Leia PERFIL-GUILHERME.md sempre que eu pedir currículo, carta de apresentação, perfil do LinkedIn ou candidatura a vagas.

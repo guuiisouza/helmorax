@@ -84,6 +84,10 @@ bootstrap_vm() {
     sed -i 's/^#\?PubkeyAuthentication.*/PubkeyAuthentication yes/' /etc/ssh/sshd_config
     systemctl reload sshd
 
+    log "Installing Tailscale..."
+    curl -fsSL https://tailscale.com/install.sh | sh
+    # Run: sudo tailscale up --ssh (interactive auth)
+
     log "Installing OpenClaw Gateway..."
     # Assumes you have a way to get the OpenClaw installer (npm, binary, etc.)
     # Example via npm (adjust version/tag as needed):
@@ -93,15 +97,26 @@ bootstrap_vm() {
     log "Creating OpenClaw workspace directory..."
     mkdir -p /home/$ADMIN_USER/.openclaw/workspace
     chown -R $ADMIN_USER:$ADMIN_USER /home/$ADMIN_USER/.openclaw
-    # Note: replace <usuario> with actual username before running
 
     log "VM bootstrap complete. Next steps:"
-    echo "  1. Copy openclaw.example.json to openclaw.json and fill in secrets"
-    echo "  2. Run: openclaw config set channels.telegram.botToken \"YOUR_TOKEN\""
-    echo "  3. Run: openclaw config set models.nvidia/nemotron-3-ultra-550b-a55b.apiKey \"YOUR_KEY\""
-    echo "  4. Run: openclaw config set models.google/gemini-2.5-flash.apiKey \"YOUR_KEY\""
-    echo "  4. Start gateway: openclaw gateway start"
-    echo "  5. Pair Telegram: openclaw gateway pair"
+    echo "  1. Run: sudo tailscale up --ssh"
+    echo "  2. Run: sudo tailscale serve --bg 18789  # dashboard via Tailscale Serve"
+    echo "  3. Copy openclaw.example.json to openclaw.json and fill in secrets"
+    echo "  4. Run: openclaw config set channels.telegram.botToken \"YOUR_TOKEN\""
+    echo "  5. Run: openclaw config set models.nvidia/nemotron-3-ultra-550b-a55b.apiKey \"YOUR_KEY\""
+    echo "  6. Run: openclaw config set models.google/gemini-2.5-flash.apiKey \"YOUR_KEY\""
+    echo "  7. Run: openclaw config set models.nvidia/nemotron-3-ultra-550b-a55b.reasoning low"
+    echo "  8. Run: openclaw config set models.google/gemini-2.5-flash.autoAnalyzeImages true"
+    echo "  9. Run: openclaw config set webSearch.provider duckduckgo"
+    echo "  10. Run: openclaw config set webSearch.webFetchEnabled true"
+    echo "  11. Run: openclaw config set tools.profile coding"
+    echo "  12. Run: openclaw config set tts.provider microsoft"
+    echo "  13. Run: openclaw config set tts.providers.microsoft.voice pt-BR-ThalitaMultilingualNeural"
+    echo "  14. Run: openclaw config set tts.auto inbound"
+    echo "  15. Run: openclaw config set tts.mode final"
+    echo "  16. Install skills: openclaw skills install github skill-vetter self-improving-agent superpowers e2e resume-cv-builder voice-stt-tts"
+    echo "  17. Start gateway: openclaw gateway start"
+    echo "  18. Pair Telegram: openclaw gateway pair"
 }
 
 # ---------------------------------------------------------------------------

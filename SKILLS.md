@@ -10,6 +10,8 @@ This file documents all skills installed in the helmorax OpenClaw gateway. Every
 | `self-improving-agent` | 1.0.0 | OpenClaw Core | Experimental: agent that proposes improvements to its own skills | ✅ |
 | `superpowers` | 1.0.0 | OpenClaw Core | Extended tooling for gateway (diagnostics, portals, etc.) | ✅ |
 | `e2e` | 1.0.0 | OpenClaw Core | End-to-end testing helpers for gateway workflows | ✅ |
+| `resume-cv-builder` | 1.0.0 | OpenClaw Core | Build résumés/CVs with Pandoc + LaTeX templates | ✅ |
+| `voice-stt-tts` | 1.0.0 | OpenClaw Core | Speech-to-text (audio transcription) and text-to-speech (Edge TTS) | ✅ |
 
 ## Installation Policy
 
