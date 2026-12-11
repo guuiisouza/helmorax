@@ -202,6 +202,9 @@ Helmorax is an original female AI agent with a distinct visual identity, persona
 - **No public Azure ports** for dashboard (Tailscale Serve only)
 - **NSG:** Inbound 22/TCP → single management IP only
 - **SSH:** Ed25519 key-only, root login disabled
+- **Host Firewall (UFW):** Only SSH (22/TCP) and Tailscale interface (`tailscale0`) allowed; all other inbound denied
+- **Automatic Updates:** `unattended-upgrades` configured for security patches only
+- **OpenClaw Security:** Elevated tools (`exec`, `process`, `browser`, `network`) and browser control **disabled** by default; `openclaw security audit --deep` passes with zero alerts
 - **Tool Profile:** `coding` (restricted — exec/network require explicit grant)
 - **Skill Verification:** Skill Vetter on every install
 - **Secrets:** Telegram token, API keys in OpenClaw secret store (encrypted)

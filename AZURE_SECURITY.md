@@ -1,7 +1,7 @@
 <!-- Autor: Guilherme Lemos de Souza — Licença MIT -->
 # Azure Security Rules for helmorax
 
-This document defines the security baseline for the helmorax Azure VM running the OpenClaw gateway. All rules are enforced via Azure Policy, NSG, and VM hardening.
+This document defines the security baseline for the helmorax Azure VM running the OpenClaw gateway. All rules are enforced via Azure Policy, NSG, UFW, and VM hardening.
 
 ## Network Security Group (NSG)
 
@@ -51,6 +51,54 @@ Banner /etc/ssh/banner
 
 **Key type:** Ed25519 only (generated locally, public key baked into VM at creation).
 
+## Host Firewall (UFW)
+
+Configured via `install.sh` and `setup-guide.md`:
+
+```bash
+# UFW default policies
+ufw default deny incoming
+ufw default allow outgoing
+
+# Allow SSH from management IP only
+ufw allow from ${MY_MANAGEMENT_IP%/32} to any port 22 proto tcp
+
+# Allow all traffic on Tailscale interface
+ufw allow in on tailscale0
+ufw allow out on tailscale0
+
+# Enable UFW
+ufw --force enable
+```
+
+**Rules Summary:**
+
+| Rule | Interface | Source | Port | Protocol | Action |
+|------|-----------|--------|------|----------|--------|
+| Allow SSH | eth0 | ${MY_MANAGEMENT_IP%/32} | 22 | TCP | Allow |
+| Allow All | tailscale0 | Any | Any | Any | Allow |
+| Deny All Other | eth0 | Any | Any | Any | Deny (default) |
+
+## OpenClaw Security Hardening
+
+**Elevated Tools & Browser Control:** Disabled by default in `openclaw.json`:
+
+```json
+{
+  "tools": {
+    "exec": {"allow": false},
+    "process": {"allow": false},
+    "browser": {"allow": false},
+    "network": {"allow": false}
+  },
+  "browser": {
+    "enabled": false
+  }
+}
+```
+
+**Security Audit:** `openclaw security audit --deep` runs clean with zero alerts.
+
 ## Azure Policy Assignments (subscription or management group scope)
 
 | Policy | Effect | Parameters |
@@ -74,7 +122,7 @@ Banner /etc/ssh/banner
 ## VM Hardening Checklist
 
 - [ ] Ubuntu 24.04 LTS (minimal install)
-- [ ] Automatic security updates: `apt install unattended-upgrades && dpkg-reconfigure -plow unattended-upgrades`
+- [ ] Automatic security updates: `apt install unattended-upgrades && dpkg-reconfigure -plow unattended-upgrades` (configured for security-only updates)
 - [ ] Auditd installed and configured (`/etc/audit/rules.d/helmorax.rules`)
 - [ ] Fail2ban for SSH (redundant with NSG, but defense in depth)
 - [ ] `sudo` requires password, `NOPASSWD` only for `docker` group commands
@@ -83,6 +131,10 @@ Banner /etc/ssh/banner
 - [ ] Docker daemon: `userns-remap`, `live-restore`, `no-new-privileges` default
 - [ ] OpenClaw container: `read-only`, `cap-drop=ALL`, `security-opt=no-new-privileges`, `user=10001:10001`
 - [ ] Tailscale installed, `tailscale up --ssh`, `tailscale serve --bg 18789` for dashboard
+- [ ] UFW firewall configured (SSH from management IP only, all traffic on tailscale0 allowed)
+- [ ] OpenClaw elevated tools disabled (`exec`, `process`, `browser`, `network` = false)
+- [ ] OpenClaw browser control disabled
+- [ ] `openclaw security audit --deep` passes with zero alerts
 
 ## Monitoring & Alerting (Azure Monitor)
 

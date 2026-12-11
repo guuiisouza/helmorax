@@ -84,6 +84,99 @@ bootstrap_vm() {
     sed -i 's/^#\?PubkeyAuthentication.*/PubkeyAuthentication yes/' /etc/ssh/sshd_config
     systemctl reload sshd
 
+    log "Installing UFW firewall..."
+    apt-get install -y ufw
+    ufw default deny incoming
+    ufw default allow outgoing
+    # Allow SSH from management IP only (strip /32 from CIDR)
+    MGMT_IP="${MY_MANAGEMENT_IP%/32}"
+    ufw allow from "$MGMT_IP" to any port 22 proto tcp
+    # Allow all traffic on Tailscale interface
+    ufw allow in on tailscale0
+    ufw allow out on tailscale0
+    ufw --force enable
+
+    log "Configuring automatic security updates (security-only)..."
+    apt-get install -y unattended-upgrades
+    # Configure unattended-upgrades for security-only updates
+    cat > /etc/apt/apt.conf.d/50unattended-upgrades <<'EOF'
+Unattended-Upgrade::Allowed-Origins {
+    "${distro_id}:${distro_codename}-security";
+};
+Unattended-Upgrade::AutoFixInterruptedDpkg "true";
+Unattended-Upgrade::MinimalSteps "true";
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
+Unattended-Upgrade::Automatic-Reboot "false";
+EOF
+    cat > /etc/apt/apt.conf.d/20auto-upgrades <<'EOF'
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+EOF
+
+    log "Installing Docker..."
+    apt-get install -y ca-certificates curl gnupg lsb-release
+    install -m 0755 -d /etc/apt/keyrings
+    curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" \
+        > /etc/apt/sources.list.d/docker.list
+    apt-get update
+    apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+    log "Adding user to docker group..."
+    usermod -aG docker "$ADMIN_USER"
+
+    log "Configuring swap (4 GiB)..."
+    fallocate -l 4G /swapfile
+    chmod 600 /swapfile
+    mkswap /swapfile
+    swapon /swapfile
+    echo '/swapfile none swap sw 0 0' >> /etc/fstab
+
+    log "Hardening SSH..."
+    sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config
+    sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
+    sed -i 's/^#\?PubkeyAuthentication.*/PubkeyAuthentication yes/' /etc/ssh/sshd_config
+    systemctl reload sshd
+
+    log "Installing UFW firewall..."
+    apt-get install -y ufw
+    ufw default deny incoming
+    ufw default allow outgoing
+    MGMT_IP="${MY_MANAGEMENT_IP%/32}"
+    ufw allow from "$MGMT_IP" to any port 22 proto tcp
+    ufw allow in on tailscale0
+    ufw allow out on tailscale0
+    ufw --force enable
+
+    log "Configuring automatic security updates (security-only)..."
+    apt-get install -y unattended-upgrades
+    cat > /etc/apt/apt.conf.d/50unattended-upgrades <<'EOF'
+Unattended-Upgrade::Allowed-Origins {
+    "${distro_id}:${distro_codename}-security";
+};
+Unattended-Upgrade::AutoFixInterruptedDpkg "true";
+Unattended-Upgrade::MinimalSteps "true";
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
+Unattended-Upgrade::Automatic-Reboot "false";
+EOF
+    cat > /etc/apt/apt.conf.d/20auto-upgrades <<'EOF'
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+EOF
+
+    log "Configuring swap (4 GiB)..."
+    fallocate -l 4G /swapfile
+    chmod 600 /swapfile
+    mkswap /swapfile
+    swapon /swapfile
+    echo '/swapfile none swap sw 0 0' >> /etc/fstab
+
+    log "Hardening SSH..."
+    sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config
+    sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
+    sed -i 's/^#\?PubkeyAuthentication.*/PubkeyAuthentication yes/' /etc/ssh/sshd_config
+    systemctl reload sshd
+
     log "Installing Tailscale..."
     curl -fsSL https://tailscale.com/install.sh | sh
     # Run: sudo tailscale up --ssh (interactive auth)
@@ -110,14 +203,20 @@ bootstrap_vm() {
     echo "  9. Run: openclaw config set webSearch.provider duckduckgo"
     echo "  10. Run: openclaw config set webSearch.webFetchEnabled true"
     echo "  11. Run: openclaw config set tools.profile coding"
-    echo "  12. Run: openclaw config set stt.provider faster-whisper"
-    echo "  13. Run: openclaw config set tts.provider microsoft"
-    echo "  14. Run: openclaw config set tts.providers.microsoft.voice pt-BR-ThalitaMultilingualNeural"
-    echo "  15. Run: openclaw config set tts.auto inbound"
-    echo "  16. Run: openclaw config set tts.mode final"
-    echo "  17. Install skills: openclaw skills install github skill-vetter self-improving-agent superpowers e2e resume-cv-builder voice-stt-tts"
-    echo "  18. Start gateway: openclaw gateway start"
-    echo "  19. Pair Telegram: openclaw gateway pair"
+    echo "  12. Run: openclaw config set tools.exec.allow false"
+    echo "  13. Run: openclaw config set tools.process.allow false"
+    echo "  14. Run: openclaw config set tools.browser.allow false"
+    echo "  15. Run: openclaw config set tools.network.allow false"
+    echo "  16. Run: openclaw config set browser.enabled false"
+    echo "  17. Run: openclaw config set stt.provider faster-whisper"
+    echo "  18. Run: openclaw config set tts.provider microsoft"
+    echo "  19. Run: openclaw config set tts.providers.microsoft.voice pt-BR-ThalitaMultilingualNeural"
+    echo "  20. Run: openclaw config set tts.auto inbound"
+    echo "  21. Run: openclaw config set tts.mode final"
+    echo "  22. Install skills: openclaw skills install github skill-vetter self-improving-agent superpowers e2e resume-cv-builder voice-stt-tts"
+    echo "  23. Start gateway: openclaw gateway start"
+    echo "  24. Run security audit: openclaw security audit --deep"
+    echo "  25. Pair Telegram: openclaw gateway pair"
 }
 
 # ---------------------------------------------------------------------------

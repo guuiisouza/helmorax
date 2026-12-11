@@ -158,6 +158,26 @@ sudo sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
 sudo sed -i 's/^#\?PubkeyAuthentication.*/PubkeyAuthentication yes/' /etc/ssh/sshd_config
 sudo systemctl reload sshd
 
+# UFW firewall (SSH from management IP only, Tailscale interface open)
+sudo apt-get install -y ufw
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow from <seu-ip-publico> to any port 22 proto tcp
+sudo ufw allow in on tailscale0
+sudo ufw allow out on tailscale0
+sudo ufw --force enable
+
+# Automatic security updates (security-only)
+sudo apt-get install -y unattended-upgrades
+sudo dpkg-reconfigure -plow unattended-upgrades
+# Edit /etc/apt/apt.conf.d/50unattended-upgrades to enable only security updates
+
+# SSH hardening
+sudo sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config
+sudo sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
+sudo sed -i 's/^#\?PubkeyAuthentication.*/PubkeyAuthentication yes/' /etc/ssh/sshd_config
+sudo systemctl reload sshd
+
 # OpenClaw workspace
 mkdir -p ~/.openclaw/workspace
 ```
@@ -239,6 +259,13 @@ openclaw config set webSearch.webFetchEnabled true
 # Tool profile: coding (restricted)
 openclaw config set tools.profile coding
 
+# Security: elevated tools and browser control DISABLED by default
+openclaw config set tools.exec.allow false
+openclaw config set tools.process.allow false
+openclaw config set tools.browser.allow false
+openclaw config set tools.network.allow false
+openclaw config set browser.enabled false
+
 # Voice: faster-whisper STT + Edge TTS, pt-BR-ThalitaMultilingualNeural, audio-only-on-audio-inbound
 openclaw config set stt.provider faster-whisper
 openclaw config set tts.provider microsoft
@@ -256,7 +283,19 @@ openclaw config get stt
 openclaw config get tts
 openclaw config get webSearch
 openclaw config get tools.profile
+openclaw config get tools.exec.allow
+openclaw config get tools.process.allow
+openclaw config get tools.browser.allow
+openclaw config get tools.network.allow
+openclaw config get browser.enabled
 # Confirm secrets are set (values shown as ***)
+```
+
+### 6.5 Security Audit
+
+```bash
+# Run deep security audit - should pass with zero alerts
+openclaw security audit --deep
 ```
 
 ---
@@ -419,6 +458,7 @@ sudo systemctl status openclaw-gateway
 | `TTS not working` | Wrong voice/provider config | Verify `tts.providers.microsoft.voice = pt-BR-ThalitaMultilingualNeural` |
 | `Images not auto-analyzed` | `autoAnalyzeImages` not set | `openclaw config set models.google/gemini-2.5-flash.autoAnalyzeImages true` |
 | `STT not working` | faster-whisper not installed | `pip install faster-whisper` or check skill install |
+| `exec/process/browser/tools blocked` | Elevated tools disabled by default | Enable per-tool via `openclaw config set tools.<tool>.allow true` (requires explicit grant) |
 
 ---
 
@@ -431,13 +471,17 @@ sudo systemctl status openclaw-gateway
 - [ ] Tool profile: `coding` only (exec/network require explicit grant)
 - [ ] Skill Vetter runs on every install
 - [ ] Docker container: non-root, read-only, no-new-privileges
-- [ ] Automatic Ubuntu security updates enabled
+- [ ] Automatic Ubuntu security updates enabled (unattended-upgrades, security-only)
 - [ ] Azure Defender for Cloud on VM
 - [ ] Boot Diagnostics enabled
 - [ ] Tailscale ACLs restrict dashboard access
 - [ ] **No public Azure ports for dashboard** (Tailscale Serve only)
 - [ ] Web search: DuckDuckGo (no Brave API key needed)
 - [ ] Voice: STT (faster-whisper) on audio inbound, TTS (Edge pt-BR-ThalitaMultilingualNeural) only on audio inbound
+- [ ] UFW firewall: SSH from management IP only, Tailscale interface open
+- [ ] OpenClaw elevated tools disabled (`exec`, `process`, `browser`, `network` = false)
+- [ ] OpenClaw browser control disabled
+- [ ] `openclaw security audit --deep` passes with zero alerts
 
 ---
 
