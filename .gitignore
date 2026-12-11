@@ -1,0 +1,109 @@
+# helmorax - OpenClaw on Azure
+# Git ignore rules for secrets, local config, and generated files
+
+# ============================================================================
+# SECRETS & CREDENTIALS (never commit)
+# ============================================================================
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+.env
+.env.*
+.env.local
+.env.*.local
+openclaw.json
+*.secret
+*.token
+secrets/
+credentials/
+*.ovpn
+
+# ============================================================================
+# OPENCLAW RUNTIME
+# ============================================================================
+.openclaw/
+.openclaw/*
+!.openclaw/agent.json.example
+!.openclaw/*.example.json
+agents/*/agent/
+agents/*/workspace/
+.tmp/
+tmp/
+*.log
+*.pid
+*.sock
+
+# ============================================================================
+# DOCKER & CONTAINER
+# ============================================================================
+.docker/
+docker-compose.override.yml
+*.tar
+*.tar.gz
+*.tgz
+
+# ============================================================================
+# IDE & EDITORS
+# ============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ============================================================================
+# OS & FILESYSTEM
+# ============================================================================
+*.bak
+*.backup
+*.orig
+lost+found/
+
+# ============================================================================
+# TEST & COVERAGE
+# ============================================================================
+coverage/
+.nyc_output/
+*.lcov
+pytest_cache/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# ============================================================================
+# BUILD ARTIFACTS
+# ============================================================================
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ============================================================================
+# TERRAFORM (when added)
+# ============================================================================
+# .terraform/
+# *.tfstate
+# *.tfstate.*
+# *.tfvars
+# *.tfvars.json
+# *.tfplan
+# .terraform.lock.hcl
+
+# ============================================================================
+# ALLOWLIST: explicitly tracked files
+# ============================================================================
+# !openclaw.example.json
+# !.openclaw/agent.json.example
+# !AGENTS.md
+# !README.md
+# !SKILLS.md
+# !AZURE_SECURITY.md
+# !install.sh
+# !.gitignore

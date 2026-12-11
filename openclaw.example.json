@@ -1,0 +1,70 @@
+{
+  "ownership": "explicit",
+  "defaults": {
+    "model": {
+      "primary": "nvidia/nemotron-3-ultra-550b-a55b"
+    },
+    "imageModel": {
+      "primary": "google/gemini-2.5-flash"
+    },
+    "models": {
+      "nvidia/nemotron-3-ultra-550b-a55b": {
+        "alias": "NVIDIA",
+        "agentRuntime": {
+          "id": "openclaw"
+        },
+        "apiKey": "${NVIDIA_API_KEY}"
+      },
+      "nvidia/google/gemma-4-26b-a4b-it": {
+        "apiKey": "${NVIDIA_API_KEY}"
+      },
+      "nvidia/google/diffusiongemma-26b-a4b-it": {
+        "apiKey": "${NVIDIA_API_KEY}"
+      },
+      "google/gemini-2.5-flash": {
+        "apiKey": "${GOOGLE_AI_API_KEY}"
+      }
+    },
+    "workspace": "/home/gui/.openclaw/workspace",
+    "thinkingDefault": "low",
+    "systemAgent": {
+      "agentId": "main"
+    },
+    "maxConcurrent": 8,
+    "subagents": {
+      "maxConcurrent": 8,
+      "archiveAfterMinutes": 60
+    },
+    "compaction": {
+      "mode": "safeguard"
+    }
+  },
+  "entries": {
+    "main": {
+      "name": "main",
+      "workspace": "/home/gui/.openclaw/workspace",
+      "agentDir": "/home/gui/.openclaw/agents/main/agent",
+      "identity": {
+        "name": "main"
+      }
+    },
+    "api-integration-engineer": {
+      "name": "API integration engineer",
+      "description": "Builds and tests scoped API integrations against the written contract and test data, noting failure cases and who may deploy.",
+      "workspace": "/home/gui/.openclaw/workspace-api-integration-engineer",
+      "identity": {
+        "name": "API integration engineer",
+        "avatar": "avatars/blobster.svg"
+      }
+    },
+    "conference-opportunity-scout": {
+      "name": "Conference opportunity scout",
+      "description": "Finds conferences to speak at or attend, tracks deadlines, and drafts proposals but never applies, publishes, books, or contacts organizers.",
+      "workspace": "/home/gui/.openclaw/workspace-conference-opportunity-scout",
+      "identity": {
+        "name": "Conference opportunity scout",
+        "avatar": "avatars/blobster.svg"
+      }
+    }
+  }
+}
