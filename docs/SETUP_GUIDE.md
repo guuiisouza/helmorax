@@ -239,7 +239,8 @@ openclaw config set webSearch.webFetchEnabled true
 # Tool profile: coding (restricted)
 openclaw config set tools.profile coding
 
-# Voice: Edge TTS, pt-BR-ThalitaMultilingualNeural, audio-only-on-audio-inbound
+# Voice: faster-whisper STT + Edge TTS, pt-BR-ThalitaMultilingualNeural, audio-only-on-audio-inbound
+openclaw config set stt.provider faster-whisper
 openclaw config set tts.provider microsoft
 openclaw config set tts.providers.microsoft.voice pt-BR-ThalitaMultilingualNeural
 openclaw config set tts.auto inbound
@@ -251,6 +252,7 @@ openclaw config set tts.mode final
 ```bash
 openclaw config get models
 openclaw config get channels.telegram
+openclaw config get stt
 openclaw config get tts
 openclaw config get webSearch
 openclaw config get tools.profile
@@ -330,7 +332,7 @@ Crie um script Python que faça X
 
 Expected: Code response (Nemotron 3 Ultra). For large tasks: plans steps first, reviews reasoning, then delivers complete response.
 
-Send an audio message → Bot transcribes (STT), processes, replies in audio (TTS, Edge pt-BR-ThalitaMultilingualNeural, no emojis in speech).
+Send an audio message → Bot transcribes (STT, faster-whisper), processes, replies in audio (TTS, Edge pt-BR-ThalitaMultilingualNeural, no emojis in speech).
 
 ---
 
@@ -416,6 +418,7 @@ sudo systemctl status openclaw-gateway
 | `Dashboard unreachable` | Tailscale down / Serve not running | `tailscale up --ssh`; `sudo tailscale serve --bg 18789` |
 | `TTS not working` | Wrong voice/provider config | Verify `tts.providers.microsoft.voice = pt-BR-ThalitaMultilingualNeural` |
 | `Images not auto-analyzed` | `autoAnalyzeImages` not set | `openclaw config set models.google/gemini-2.5-flash.autoAnalyzeImages true` |
+| `STT not working` | faster-whisper not installed | `pip install faster-whisper` or check skill install |
 
 ---
 
@@ -434,7 +437,7 @@ sudo systemctl status openclaw-gateway
 - [ ] Tailscale ACLs restrict dashboard access
 - [ ] **No public Azure ports for dashboard** (Tailscale Serve only)
 - [ ] Web search: DuckDuckGo (no Brave API key needed)
-- [ ] Voice: STT on audio inbound, TTS (Edge pt-BR-ThalitaMultilingualNeural) only on audio inbound
+- [ ] Voice: STT (faster-whisper) on audio inbound, TTS (Edge pt-BR-ThalitaMultilingualNeural) only on audio inbound
 
 ---
 

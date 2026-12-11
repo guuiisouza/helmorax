@@ -110,13 +110,14 @@ bootstrap_vm() {
     echo "  9. Run: openclaw config set webSearch.provider duckduckgo"
     echo "  10. Run: openclaw config set webSearch.webFetchEnabled true"
     echo "  11. Run: openclaw config set tools.profile coding"
-    echo "  12. Run: openclaw config set tts.provider microsoft"
-    echo "  13. Run: openclaw config set tts.providers.microsoft.voice pt-BR-ThalitaMultilingualNeural"
-    echo "  14. Run: openclaw config set tts.auto inbound"
-    echo "  15. Run: openclaw config set tts.mode final"
-    echo "  16. Install skills: openclaw skills install github skill-vetter self-improving-agent superpowers e2e resume-cv-builder voice-stt-tts"
-    echo "  17. Start gateway: openclaw gateway start"
-    echo "  18. Pair Telegram: openclaw gateway pair"
+    echo "  12. Run: openclaw config set stt.provider faster-whisper"
+    echo "  13. Run: openclaw config set tts.provider microsoft"
+    echo "  14. Run: openclaw config set tts.providers.microsoft.voice pt-BR-ThalitaMultilingualNeural"
+    echo "  15. Run: openclaw config set tts.auto inbound"
+    echo "  16. Run: openclaw config set tts.mode final"
+    echo "  17. Install skills: openclaw skills install github skill-vetter self-improving-agent superpowers e2e resume-cv-builder voice-stt-tts"
+    echo "  18. Start gateway: openclaw gateway start"
+    echo "  19. Pair Telegram: openclaw gateway pair"
 }
 
 # ---------------------------------------------------------------------------

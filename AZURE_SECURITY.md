@@ -11,7 +11,7 @@ This document defines the security baseline for the helmorax Azure VM running th
 |-----------|-----------|----------|--------|-------------|------|----------|--------|-------------|
 | `allow-ssh-mgmt` | Inbound | 100 | `${MY_MANAGEMENT_IP}` (single IP/32) | Any | 22 | TCP | Allow | SSH admin access from approved IP only |
 | `deny-all-other-inbound` | Inbound | 4096 | * | * | * | * | Deny | Implicit deny (default) |
-| `allow-outbound-models` | Outbound | 100 | Any | `api.nvidia.com`, `generativelanguage.googleapis.com` | 443 | TCP | Allow | Model API endpoints |
+| `allow-outbound-models` | Outbound | 100 | Any | `api.nvidia.com`, `generativelanguage.googleapis.com` | 443 | TCP | Allow | Model API endpoints (NVIDIA, Google) |
 | `allow-outbound-telegram` | Outbound | 110 | Any | `api.telegram.org` | 443 | TCP | Allow | Telegram Bot API (long polling) |
 | `allow-outbound-github` | Outbound | 120 | Any | `api.github.com`, `github.com` | 443 | TCP | Allow | GitHub API, git operations |
 | `allow-outbound-skills` | Outbound | 130 | Any | `registry.openclaw.ai`, `raw.githubusercontent.com` | 443 | TCP | Allow | Skill registry, skill source |
@@ -114,6 +114,6 @@ Banner /etc/ssh/banner
 
 ---
 
-*Last reviewed: $(date -u +"%Y-%m-%d")*
+*Last reviewed: 2026-12-11*
 *Owner: Guilherme Lemos de Souza*
 *Gateway: helmorax*

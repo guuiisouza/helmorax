@@ -25,7 +25,7 @@ Helmorax is an original female AI agent with a distinct visual identity, persona
 ## 🏷️ Institutional Signature
 
 <p align="center">
-  <img src="assets/branding/signature.svg" width="600" alt="Helmorax Institutional Signature" />
+  <img src="assets/branding/signature_simple.svg" width="600" alt="Helmorax Institutional Signature" />
   <br />
   <em>Official institutional signature — geometric obsidian crystal, circular frame, creator attribution</em>
 </p>
@@ -39,14 +39,6 @@ Helmorax is an original female AI agent with a distinct visual identity, persona
   <img src="assets/identity/official/telegram_avatar.png" width="256" alt="Helmorax Official Avatar" />
   <br />
   <em>Official Telegram bot profile picture — primary visual reference</em>
-</p>
-
-## 🏷️ Institutional Signature
-
-<p align="center">
-  <img src="assets/branding/signature_simple.svg" width="600" alt="Helmorax Institutional Signature" />
-  <br />
-  <em>Official institutional signature — geometric obsidian crystal, circular frame, creator attribution</em>
 </p>
 
 ### Color Palette
@@ -161,19 +153,16 @@ Helmorax is an original female AI agent with a distinct visual identity, persona
 
 ---
 
-## 🎤 Voice Identity (Future Specification)
+## 🎤 Voice — STT/TTS (Implemented)
 
-| Attribute | Specification |
-|-----------|---------------|
-| Gender Presentation | Feminine adult |
-| Apparent Vocal Age | 25–26 |
-| Language | pt-BR natural |
-| Pitch | Medium to slightly low |
-| Tone | Calm, confident, elegant |
-| Expressiveness | Natural |
-| Speaking Rate | Moderate |
-
-*Voice functionality not yet implemented. Specifications preserved for future development.*
+| Feature | Configuration |
+|---------|---------------|
+| **STT (transcription)** | faster-whisper (local, on audio inbound) |
+| **TTS provider** | Microsoft Edge (`tts.providers.microsoft.voice`) |
+| **Voice** | `pt-BR-ThalitaMultilingualNeural` |
+| **TTS trigger** | Responds in audio **only when receiving audio** (inbound voice message) |
+| **Audio formatting** | No emojis in spoken output; clean text for TTS |
+| **Summary** | Auto-summary enabled for long TTS (>1500 chars) |
 
 ---
 
@@ -198,8 +187,8 @@ Helmorax is an original female AI agent with a distinct visual identity, persona
 |-------|------------|
 | **Framework** | OpenClaw Gateway |
 | **Primary Model** | NVIDIA Nemotron 3 Ultra 550B |
-| **Image Model** | Google Gemini 2.5 Flash / 3.5 Flash Lite |
-| **Voice** | Microsoft Edge TTS (pt-BR-ThalitaMultilingualNeural) |
+| **Image Model** | Google Gemini 2.5 Flash |
+| **Voice** | faster-whisper (STT) + Microsoft Edge TTS (pt-BR-ThalitaMultilingualNeural) |
 | **Interface** | Telegram Bot API (long polling) |
 | **VPN/Dashboard** | Tailscale Serve (mesh VPN, no public ports) |
 | **Container** | Docker Engine |
@@ -240,7 +229,7 @@ helmorax/
 │   ├── CONVERSATION.md             # Conversational freedom
 │   ├── VOICE_IDENTITY.md           # Vocal specifications
 │   ├── AUTHORSHIP.md               # Creator attribution
-│   ├── SYSTEM_PROMPT.md            # Runtime integration
+│   ├── SYSTEM_PROMPT.md            # Runtime integration reference
 │   ├── personality.yaml            # Runtime config (YAML)
 │   └── identity.yaml               # Visual identity config (YAML)
 │
